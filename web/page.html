@@ -1,0 +1,57 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext x='5' y='33' font-size='38' fill='%23bd4224'%3ES%3C/text%3E%3C/svg%3E"><title>Synlog · Logic Reasoning Engine</title>
+<meta name="description" content="Thực hành suy luận logic bằng tiếng Việt. Lập bảng chân lý, xem chứng minh, giải 28 bài tập và chuyển đổi CVNSS4.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>/*css*/</style></head>
+<body id="home">
+<header><div class="wrap bar"><a href="#home" class="logo"><svg width="36" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 9H14a7 7 0 0 0 0 14h12a4 4 0 0 1 0 8H8M8 35h18a8 8 0 0 0 0-16H14a3 3 0 0 1 0-6h18"/><circle cx="33" cy="9" r="4" fill="var(--red)" stroke="none"/></svg>Synlog</a>
+<nav id="nav"><a href="#home">Giới thiệu</a><a href="#lab">Mô phỏng</a><a href="#book">Bài tập</a><a href="#convert">CVNSS4.0</a><a href="#guide">Tài liệu</a></nav>
+<a class="repo" href="https://github.com/xulytiengviet/synlog">GitHub</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Trình đơn">☰</button></div></header>
+<main class="wrap">
+<div class="hero">
+<div class="intro"><div class="eyebrow"><i></i> LOGIC REASONING ENGINE <span>v1.1.0</span></div>
+<h1>Synlog<span>.</span></h1>
+<p>Khám phá logic bằng tiếng Việt. Từ một biểu thức, lập bảng chân lý, tìm phản ví dụ và theo dõi từng bước suy luận.</p>
+<div class="actions"><a class="btn primary" href="#lab">Chạy mô phỏng <b>→</b></a><a class="btn" href="#book">Xem 28 bài tập</a></div></div>
+<figure><canvas id="art" width="1200" height="840" aria-label="Minh họa nút ba lá bằng lưới đường cong"></canvas><figcaption>H. 01 &nbsp; / &nbsp; NÚT BA LÁ</figcaption></figure></div>
+<section id="lab">
+<div class="title"><h2>Phòng mô phỏng</h2><small><i></i> Xử lý trên thiết bị</small></div>
+<div class="box"><div id="tabs"></div><div class="split"><div class="pane">
+<div class="line"><label for="expr" id="label">Biểu thức</label><button class="link" id="reset">↺ Đặt lại</button></div>
+<textarea id="expr" rows="2" spellcheck="false"></textarea>
+<div id="keys" class="line"></div>
+<p id="tip"></p><button class="primary" id="run">▷ &nbsp; Chạy thử</button></div>
+<div class="pane output"><div class="line"><strong>Kết quả</strong><span id="badge"></span></div><div id="result" aria-live="polite"></div></div>
+</div></div></section>
+<section id="book"><div class="title"><h2>Bài tập & lời giải</h2><button class="link" id="read">Đọc toàn bộ ↗</button></div>
+<p>Theo giáo trình <em>Logic học</em> của PGS.TS. Phạm Đình Nghiệm (2004), trang 171–179. Lời giải tham khảo do dự án biên soạn và tính toán.</p>
+<div class="library box"><aside><div class="line"><button id="practice">28 bài tập</button><button id="review">38 câu ôn</button></div>
+<input type="search" id="search" placeholder="Tìm theo số hoặc nội dung…" aria-label="Tìm bài"><div id="list"></div></aside>
+<article id="detail" tabindex="-1"></article></div></section>
+<section id="convert"><h2>Chuyển đổi CVNSS4.0</h2>
+<p>Nhập vào một trong hai ô để chuyển đổi song song. Văn bản được xử lý ngay trên máy của bạn.</p>
+<div class="box split">
+<div class="pane"><div class="line"><label for="vi">Tiếng Việt</label><button data-copy="vi" class="link">Sao chép</button></div><textarea id="vi" rows="5">Tiếng Việt rất đẹp.</textarea></div>
+<div class="pane"><div class="line"><label for="cv">CVNSS4.0</label><button data-copy="cv" class="link">Sao chép</button></div><textarea rows="5" id="cv" spellcheck="false"></textarea></div>
+</div><div class="line"><p id="status" role="status"></p><button class="link" id="clear">Xóa cả hai</button></div>
+<details><summary>Phạm vi chuyển đổi và quyền tác giả</summary><p>Bản 5.1.0-embed giữ lại 815 ánh xạ và ghi nhận 63 xung đột. Một số từ được giữ nguyên hoặc thay đổi vị trí dấu. Hãy giữ bản gốc để đối chiếu.</p><p class="credit"></p></details></section>
+<section id="guide"><h2>Kiến trúc & cách dùng</h2>
+<p>Synlog là ngôn ngữ khai báo cho xử lý tiếng Việt. Bản web chạy trực tiếp các mô-đun logic JavaScript. Trình chạy tệp .syn trên máy tính dùng thêm SWI-Prolog.</p>
+<div class="steps">
+<div><small>01 / ĐẦU VÀO</small><h3>Biểu diễn</h3>Chuẩn hóa Unicode và phân tích biểu thức. CVNSS4.0 ánh xạ âm tiết thành ký hiệu, Base27 biểu diễn 27 giá trị bằng ba trit.</div>
+<div><small>02 / XỬ LÝ</small><h3>Suy luận</h3>Lõi logic duyệt phép gán, hợp giải hoặc tìm mô hình. Với tệp .syn, SWI-Prolog thực hiện hợp nhất và quay lui theo văn phạm DCG.</div>
+<div><small>03 / ĐẦU RA</small><h3>Kiểm chứng</h3>Đọc bảng chân lý và phản ví dụ trên web. Dùng CLI để lấy dữ liệu JSON hoặc xuất vết chứng minh cho từng bài.</div>
+</div>
+<details open><summary>Bắt đầu với Synlog</summary><p>Chọn chế độ trong phòng mô phỏng, sửa ví dụ rồi nhấn Chạy thử. Trong thư viện, chọn bài và tiểu mục để tự làm trước khi xem lời giải. Với bài tự luận, dùng đáp án để đối chiếu lập luận.</p></details>
+<details><summary>Chạy ngoại tuyến với Node.js và SWI-Prolog</summary><p>Cài Node.js 18+ và SWI-Prolog 9.x có trong PATH. Mở terminal và chạy các lệnh sau.</p>
+<pre>git clone https://github.com/xulytiengviet/synlog.git
+cd synlog
+npm test
+node synlog.js run examples/logic.syn
+node synlog.js book 24a</pre><a href="https://github.com/xulytiengviet/synlog#readme">Đặc tả ngôn ngữ ↗</a></details>
+</section></main>
+<footer><div class="wrap"><div class="line"><strong>Synlog v1.1.0</strong><span>Long Ngô phát triển · <a href="https://github.com/xulytiengviet/synlog/blob/main/LICENSE">Giấy phép MIT</a></span></div>
+<p class="credit">Chữ VN Song Song 4.0 (CVNSS4.0) do Kiều Trường Lâm và Trần Tư Bình đồng tác giả, được cấp bản quyền tác giả số 1850/2020/QTG ngày 25/3/2020.</p><p>MIT áp dụng cho phần mềm Synlog. Giáo trình và hệ chữ thuộc quyền của các tác giả tương ứng.</p></div></footer>
+<dialog id="reader"><div class="line"><strong>Lời giải tham khảo</strong><button id="close">Đóng ×</button></div><div id="full"></div></dialog>
+<script>/*js*/</script></body></html>

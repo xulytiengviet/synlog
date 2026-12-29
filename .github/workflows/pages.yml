@@ -23,12 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' || gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq '.build_type'
-      - if: hashFiles('web/build.js') != ''
-        run: node web/build.js
-      - if: hashFiles('dist/index.html') != ''
-        uses: actions/upload-pages-artifact@v3
+      - run: node web/build.js
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - if: hashFiles('dist/index.html') != ''
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
