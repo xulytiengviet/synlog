@@ -6,7 +6,7 @@
 <style>/*css*/</style></head>
 <body id="home">
 <header><div class="wrap bar"><a href="#home" class="logo"><svg width="36" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 9H14a7 7 0 0 0 0 14h12a4 4 0 0 1 0 8H8M8 35h18a8 8 0 0 0 0-16H14a3 3 0 0 1 0-6h18"/><circle cx="33" cy="9" r="4" fill="var(--red)" stroke="none"/></svg>Synlog</a>
-<nav id="nav"><a href="#home">Giới thiệu</a><a href="#lab">Mô phỏng</a><a href="#book">Bài tập</a><a href="#convert">CVNSS4.0</a><a href="#guide">Tài liệu</a></nav>
+<nav id="nav"><a href="#home">Giới thiệu</a><a href="#lab">Mô phỏng</a><a href="#nguy-bien">Ngụy biện</a><a href="#book">Bài tập</a><a href="#convert">CVNSS4.0</a><a href="#guide">Tài liệu</a></nav>
 <a class="repo" href="https://github.com/xulytiengviet/synlog">GitHub</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Trình đơn">☰</button></div></header>
 <main class="wrap">
 <div class="hero">
@@ -24,6 +24,26 @@
 <p id="tip"></p><button class="primary" id="run">▷ &nbsp; Chạy thử</button></div>
 <div class="pane output"><div class="line"><strong>Kết quả</strong><span id="badge"></span></div><div id="result" aria-live="polite"></div></div>
 </div></div></section>
+<section id="nguy-bien">
+<div class="title"><h2>Phân tích ngụy biện</h2><small><i></i> Văn bản không rời thiết bị</small></div>
+<p>Dán đoạn tranh luận để tìm bước suy luận còn thiếu. Chọn một đoạn được đánh dấu để xem tiền đề, kết luận và cách phản biện.</p>
+<div class="box split" id="fallbox">
+<div class="pane">
+<div class="line"><label for="argument">Đoạn văn gốc</label><select id="sample" aria-label="Thử ví dụ"><option value="">Thử ví dụ…</option><option value="1">Đối thoại nhiều ý</option><option value="2">Nếu… thì…</option><option value="3">Tam đoạn luận</option><option value="4">Suy luận hợp lệ</option></select></div>
+<textarea id="argument" rows="8" placeholder="Dán toàn bộ đoạn văn ở đây…"></textarea>
+<div class="line"><button class="primary" id="scan">Phân tích lập luận</button><button id="erase" class="link">Xóa văn bản</button></div>
+<div class="line"><p id="length"></p><button id="jump" class="link" hidden></button></div>
+<div id="annotated"></div>
+</div>
+<div class="pane output"><div class="line"><strong>Kết quả rà soát</strong><button class="link" id="report" hidden>Tải báo cáo</button></div>
+<p id="summary" role="status"></p><div id="findings"></div></div></div>
+<p class="fhelp">Đây là phân tích cấu trúc, không kiểm chứng sự thật hay kết luận về động cơ người nói. Trích dẫn, mỉa mai, phủ định và ngữ cảnh bị lược có thể làm sai cách hiểu.</p>
+<details><summary>Tra cứu 50 dạng ngụy biện theo 9 nhóm</summary><p id="coverage"></p><input type="search" id="filterRule" placeholder="Tìm tên hoặc số thứ tự…" aria-label="Tìm dạng ngụy biện"><div id="dictionary"></div></details>
+<details><summary>Synlog kiểm tra lập luận thế nào?</summary>
+<p>Synlog tách câu, dò từ nối và thử ghép tối đa ba câu liên tiếp trong cùng đoạn. Các mẫu điều kiện cần hai vế được nhắc lại gần nguyên văn. Ví dụ <em>Nếu P thì Q. Q. Vậy P.</em> được đưa về <code>p → q, q ⊢ p</code>. Dấu ⊢ phân tách các tiền đề với kết luận cần chứng minh.</p>
+<p>Với mệnh đề, bộ giải tìm phép gán làm mọi tiền đề đúng trong khi kết luận sai, rồi đối chiếu bằng hợp giải. Với tam đoạn luận, bộ giải xét các miền giao nhau của S, M và P. Kết quả chỉ áp dụng cho cách ký hiệu hóa đang hiển thị.</p>
+<p>Với dấu hiệu ngôn ngữ, trang nêu câu hỏi cần kiểm tra. Ký hiệu R và K viết tắt cho lý do và kết luận. Dấu ⇏ nhắc rằng cần giải thích bước nối, không phải một phán quyết tự động. Ctrl + Enter hoặc ⌘ + Enter để phân tích.</p></details>
+</section>
 <section id="book"><div class="title"><h2>Bài tập & lời giải</h2><button class="link" id="read">Đọc toàn bộ ↗</button></div>
 <p>Theo giáo trình <em>Logic học</em> của PGS.TS. Phạm Đình Nghiệm (2004), trang 171–179. Lời giải tham khảo do dự án biên soạn và tính toán.</p>
 <div class="library box"><aside><div class="line"><button id="practice">28 bài tập</button><button id="review">38 câu ôn</button></div>

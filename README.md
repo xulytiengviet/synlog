@@ -128,3 +128,19 @@ JSON Lines giữ số và atom, biểu diễn term phức bằng chuỗi cú ph�
 ## Nguồn và thiết kế
 
 [SWI-Prolog DCG](https://github.com/SWI-Prolog/swipl-devel/blob/master/boot/dcg.pl) cung cấp phrase/2. engine.pl diễn giải luật dữ liệu bằng DCG và unify_with_occurs_check/2. SWI-Prolog là phụ thuộc bên ngoài. CVNSS.js dựa trên CVNSS Bijective Codec 5.1.0-embed (MIT) do chủ dự án cung cấp, giữ nguyên bảng, sửa xuất CommonJS, gọi API legacy và mở dữ liệu cho Synlog. Ví dụ chuyển câu thành vị từ tham khảo chương 2, Phạm Đình Nghiệm, *Logic học*, NXB ĐHQG TP.HCM. Không đóng gói sách.
+
+## Phân tích ngụy biện
+
+[Mở mục Ngụy biện](https://xulytiengviet.github.io/synlog/#nguy-bien). Dán đoạn văn rồi nhấn Ctrl + Enter hoặc ⌘ + Enter. Chọn vùng tô sáng để đọc lập luận, mở lại công thức trong phòng mô phỏng hoặc lưu báo cáo văn bản. Dữ liệu nhập được xử lý cục bộ.
+
+- Danh mục 50 dạng thuộc 9 nhóm. Có 36 dạng được dò bằng mẫu giới hạn, 14 dạng chỉ có hướng dẫn tự đối chiếu. Đây là phạm vi quy tắc, không phải số đo độ chính xác.
+- Với câu điều kiện khớp mẫu, Synlog ánh xạ các vế lặp lại thành p và q, dùng logic/kernel.js để kiểm tra hệ quả và phản mô hình. Với trung từ không chu diên, Synlog kiểm tra bằng các miền S, M, P. Kiểm tra lại cách ánh xạ trước khi kết luận.
+- Với dấu hiệu ngôn ngữ, hệ thống nêu giả thuyết cần kiểm tra. Không đánh giá động cơ, không xác minh sự kiện. Có thể bỏ sót hoặc hiểu sai câu trích dẫn, châm biếm, từ đồng nghĩa, viết tắt, đồng tham chiếu và lập luận dài. Dấu chấm, chấm hỏi, chấm than, chấm phẩy và xuống dòng tạo ranh giới câu hoặc vế. Tối đa 100.000 đơn vị UTF-16 mỗi lần.
+
+~~~js
+const { analyze } = require('./logic/fallacy')
+const report = analyze('Nếu trời mưa thì đường ướt. Đường ướt. Vậy trời mưa.')
+console.log(report.findings[0].counter) // { p: false, q: true }
+~~~
+
+Chạy `node --test logic/fallacy.test.js` trước khi cập nhật mẫu. Các vị trí start và end dùng chỉ số chuỗi JavaScript, lấy nguyên văn bằng `text.slice(start,end)`.

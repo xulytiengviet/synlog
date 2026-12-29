@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify website and workbook synchronization
         run: |
+          node --test logic/fallacy.test.js
           node web/build.js
           cmp dist/index.html index.html
       - name: Read public Pages source
