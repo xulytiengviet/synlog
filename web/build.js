@@ -1,6 +1,6 @@
 const fs=require('fs')
 process.chdir(__dirname+'/..')
-const read=p=>fs.readFileSync(p,'utf8')
+const read=p=>fs.readFileSync(p,'utf8').trimEnd()+'\n'
 const book=read('LOIGIAI.md')
 if(book.trim()!==require('../logic/render')().trim()) throw Error('LOIGIAI.md is out of sync')
 const modules=['kernel','formulas','analysis','puzzles','review','book','render'].map(n=>
