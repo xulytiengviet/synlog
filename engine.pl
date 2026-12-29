@@ -8,7 +8,7 @@
 :- use_module(library(unicode)).
 :- op(1150, fx, ask).
 :- dynamic production/2, clause_syn/2, query/2, initial/2, rime/2,
-           selected/2, raw/2, conflict/5.
+           selected/2, raw/2, conflict/5, exercise/3, review/2.
 :- initialization(main, main).
 
 main :-
@@ -25,6 +25,10 @@ run :-
     append(D.selected,D.variants,All), sort(All,Unique),
     maplist(load_pair(rime),Unique),
     forall(member([K,V,A,B,Src],D.conflicts),assertz(conflict(K,V,A,B,Src))),
+    (get_dict(exercises,D,Items) ->
+      forall(member([N,Part,A],Items),assertz(exercise(N,Part,A))),
+      maplist(load_pair(review),D.reviews)
+    ; true),
     setup_call_cleanup(open_string(D.source,S), read_program(S),close(S)),
     (query(_,_) -> true ; throw(no_queries)),
     forall(query(G,_),validate(G)),
@@ -54,7 +58,7 @@ validate(true) :- !.
 validate((A,B)) :- !, validate(A),validate(B).
 validate(G) :-
     functor(G,F,N),functor(P,F,N),
-    (memberchk(F/N,[parse/2,tokens/2,raw/2,rime/2,selected/2,conflict/5,
+    (memberchk(F/N,[exercise/3,review/2,parse/2,tokens/2,raw/2,rime/2,selected/2,conflict/5,
                     different/2,candidate/2,tone/2,cvnss/2,trit/4,symbol/4,code_trits/2])
     -> true ; clause_syn(P,_) -> true ; throw(undefined_predicate(F/N))).
 validate_body((A,B)) :- !,validate_body(A),validate_body(B).
@@ -79,6 +83,8 @@ solve(true,_) :- !.
 solve((A,B),N) :- !, solve(A,N),solve(B,N).
 solve(parse(Text,Tree),N) :- !, tokens(Text,Ts),phrase(expand_syn(Tree,N),Ts).
 solve(tokens(Text,Ts),_) :- !, tokens(Text,Ts).
+solve(exercise(N,P,A),_) :- !, exercise(N,P,A).
+solve(review(N,A),_) :- !, review(N,A).
 solve(raw(A,B),_) :- !, raw(A,B).
 solve(rime(A,B),_) :- !, rime(A,B).
 solve(selected(A,B),_) :- !, selected(A,B).

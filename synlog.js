@@ -20,7 +20,9 @@ function analyze(surface) {
       codec.decodeWord(code)===canonical ? 'encoded':'lossy'}
 }
 function main(){
-  if(cmd==='--version') return console.log('Synlog 1.0.0')
+  if(['book','review','truth','resolve','syllogism','restore','colors'].includes(cmd))
+    return console.log(JSON.stringify(require('./logic/book').command(cmd,args),null,2))
+  if(cmd==='--version') return console.log('Synlog 1.1.0')
   if(cmd==='audit') return console.log(JSON.stringify({...codec.audit(),rows:codec.rows.length,
     bijective:codec.verifyBijection().ok,details:table.conflicts},null,2))
   if(cmd==='analyze') return console.log(JSON.stringify(
@@ -30,6 +32,12 @@ function main(){
   const variants=table.conflicts.map(c=>[c.canonical,c.code])
   const data={source,initials:codec.initialPairs,selected:[...table.forward],variants,
     rows:codec.rows, conflicts:table.conflicts.map(c=>[c.type,c.canonical,c.prev,c.code,c.source])}
+  if(/exercise|review/.test(source)){
+    const book=require('./logic/book')
+    data.exercises=book.all().flatMap(({n,parts})=>parts.map(({part,answer})=>
+      [n,part,typeof answer==='string'?answer:JSON.stringify(answer)]))
+    data.reviews=book.review.map((answer,i)=>[i+1,answer])
+  }
   const result=spawnSync('swipl',['-q','-f','none','-s',path.join(__dirname,'engine.pl')],
     {input:JSON.stringify(data),encoding:'utf8',timeout:30000,maxBuffer:8388608})
   if(result.error) throw result.error

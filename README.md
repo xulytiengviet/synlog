@@ -1,6 +1,45 @@
-# Synlog 1.0.0 · Symbolic Engine
+# Synlog 1.1.0 · Symbolic Engine
 
 Ngôn ngữ khai báo cho xử lý tiếng Việt. Một chương trình UTF-8 đuôi `.syn` mô tả văn phạm, sự kiện, luật Horn và truy vấn. Node.js nạp bảng CVNSS4.0. SWI-Prolog thực hiện hợp nhất, quay lui và phân tích DCG. Chạy ngoại tuyến sau khi cài hai runtime.
+
+**[Xem lời giải 28 bài và 38 câu ôn tập](LOIGIAI.md)** · [Ví dụ Synlog](examples/logic.syn)
+
+## Bản 1.1 · Logic học
+
+Phạm vi là phần cuối sách *Logic học* của Phạm Đình Nghiệm, trang in 171–179. Đã gộp hai bản lặp trong PDF. Có 104 mục thực hành tính cả các ý a, b… và 38 gợi ý lý thuyết. Không chép đề và không cần nạp PDF khi chạy.
+
+~~~sh
+node synlog.js book 17
+node synlog.js book 24a
+node synlog.js book all > answers.json
+node synlog.js review 22
+node synlog.js run examples/logic.syn
+~~~
+
+Chỉ cần Node.js cho các lệnh ngoài `run`. Từ chương trình .syn dùng `ask exercise(15,main,X).` hoặc `ask exercise(12,k,X).` và `ask review(15,T).`. Kết quả X là văn bản hoặc chuỗi JSON. Bài 12 dùng ký hiệu k theo bản in.
+
+| Bài | Cách xử lý |
+|---|---|
+| 1–3, 8, 11, 27–28 | Diễn giải biên soạn, lượng từ và phạm vi, phản ví dụ, phân tích lập luận |
+| 4, 9–10, 12 | Chuẩn hóa thủ công, biến đổi theo mẫu, xét mô hình hữu hạn và phân tích trường hợp đặc biệt |
+| 5–7, 14 | Duyệt bảng chân lý, lưu phép gán làm chứng |
+| 13, 24–26 | Mã hóa đề trước, tính CNF, hợp giải và đối chiếu bảng chân lý |
+| 15–19 | Liệt kê hoán vị, cân bi bằng mã tam phân và kiểm tra ràng buộc |
+| 20–23 | Tìm trên 6⁴ dãy màu có lặp, chấm X/Y theo đa tập |
+
+Các lệnh sau giải dữ kiện mới cùng dạng. Đặt công thức trong dấu nháy. Với resolve, đối số đầu là kết luận. Dùng --modern để cho phép các lớp rỗng khi xét tam đoạn luận. Mã màu x, d, t, v, n, c lần lượt là xanh, đỏ, tím, vàng, nâu, cam.
+
+~~~sh
+node synlog.js truth "(p & (p -> q)) -> q"
+node synlog.js resolve "r" "p | q" "p -> r" "q -> r"
+node synlog.js syllogism MeP MaS SoP --modern
+node synlog.js restore PeM SeP
+node synlog.js colors xdtv:YY dxnc:YYYY ncxd:YYYY
+~~~
+
+Giới hạn công thức 14 biến, 500 token. Cú pháp biến Latin, phủ định ! ¬ ~, hội & ∧, tuyển | ∨ và kéo theo -> → ⊃. Trình suy diễn dùng logic cổ điển, báo inconsistent khi tiền đề mâu thuẫn. Hợp giải có giới hạn số mệnh đề. Mỗi phản mô hình là một cách làm tất cả tiền đề đúng nhưng kết luận sai.
+
+Đây là bộ bài đã hình thức hóa kèm bộ giải theo dạng. Phần tự luận và 38 câu ôn tập là gợi ý biên soạn. Chưa hỗ trợ tự hiểu mọi đề tiếng Việt hoặc đọc một giáo trình mới. Sinh lại bản lời giải bằng `node logic/render.js > LOIGIAI.md` trong shell UTF-8. Bộ kiểm thử kiểm tra đồng bộ tệp này với kết quả chạy.
 
 ## Chạy trong 1 phút
 
@@ -79,7 +118,7 @@ JSON Lines giữ số và atom, biểu diễn term phức bằng chuỗi cú ph�
 
 ## Phạm vi và chất lượng
 
-- Kiểm thử cục bộ bằng Node 24.24.0 và SWI-Prolog 9.2.9 trên Linux. Chạy `npm test` để tái lập. Phiên bản 1.0.0 áp dụng cho DSL và CLI trong phạm vi trên.
+- Kiểm thử cục bộ bằng Node 24.24.0 và SWI-Prolog 9.2.9 trên Linux. Chạy `npm test` để tái lập. Phạm vi kiểm thử áp dụng cho DSL và CLI trong phạm vi trên.
 - `analyze` trả surface, canonical, initial, vowel (vần có dấu), tone, code, rimeCandidates và status. Chỉ lấy chuỗi chữ và dấu Unicode. encoded nghĩa là khôi phục được dạng chuẩn chữ thường, lossy là khác dạng chuẩn, candidate là chỉ có phương án phụ, unknown là chưa có mã. `audit` trả bijective=false cho dữ liệu nguồn. Dùng các quan hệ để xét phương án thay thế, không tự động sửa 63 bản ghi.
 - Ví dụ `candidate(W,tizb)` có cả tiếng và tyếng. `cvnss(W,tizb)` chỉ giữ tiếng. Bộ lọc cục bộ có thể bỏ sót hoặc sinh âm tiết ngoài từ điển. Cần văn phạm và từ vựng theo miền. Chưa đánh giá độ chính xác trên VCor hoặc VTB.
 - Phân biệt trit số học với giá trị chân lý. Bảng ký hiệu v1 cần đối chiếu trước khi trao đổi nhị phân với hệ Base27 khác.

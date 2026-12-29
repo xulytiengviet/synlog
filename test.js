@@ -72,3 +72,10 @@ test('reject undeclared predicates and grammar',()=>{
   for(const s of ['ask missing(a).','x(a) --> missing(a). ask parse(x,x(A)).','ask halt(0).'])
     assert.notEqual(cli('run',source(s)).status,0)
 })
+test('Synlog workbook bridge',()=>{
+  const data=run('examples/logic.syn')
+  assert.deepEqual(JSON.parse(data[0][0].A).missing,[])
+  assert.equal(JSON.parse(data[1][0].LichCan).rounds.length,3)
+  assert.equal(JSON.parse(data[2][0].ChungMinh).valid,true)
+  assert.match(data[3][0].TomTat,/Hình vuông/)
+})

@@ -1,0 +1,5 @@
+% Gọi bộ giải theo bài và tiểu mục. main cho bài không chia mục.
+ask exercise(12,k,A).
+ask exercise(17,main,LichCan).
+ask exercise(24,a,ChungMinh).
+ask review(15,TomTat).
