@@ -874,7 +874,7 @@ const catalog=[
 ['Lạm dụng thống kê','Kiểm tra mẫu số, cách lấy mẫu và chênh lệch tuyệt đối trước khi suy rộng tỷ lệ.']
 ].map(([name,why],i)=>({id:i+1,name,why,group:groups[[6,11,16,25,31,34,36,41,50].findIndex(n=>n>i)]}))
 const cues=[
-[1,/ngu dốt|ngu ngốc|dốt nát|kẻ ngu|thất học|vô học|đồ ngu|đạo đức giả|óc chó|đần độn|chưa học hết|học hành gì|không có bằng cấp|chỉ là (?:một )?(?:thằng|đứa|sinh viên|kẻ)/,'khuyết điểm của người phát biểu'],
+[1,/ngu dốt|ngu ngốc|dốt nát|kẻ ngu|thất học|vô học|đồ ngu|đạo đức giả|óc chó|đần độn|chưa học hết|học hành gì|không có bằng cấp|chỉ là (?:một )?(?:thằng|đứa|sinh viên|kẻ)/,'đặc điểm cá nhân được nêu'],
 [3,/người ta đồn|nghe đồn|chuyên gia giấu tên|nhiều chuyên gia (?:nói|cho rằng|khẳng định)|nguồn tin ẩn danh/,'lời kể chưa rõ nguồn'],
 [2,/giáo sư|tiến sĩ|người nổi tiếng|chuyên gia hàng đầu|nhà bác học/,'uy tín của nguồn'],
 [4,/nói (?:ấp úng|rất tự tin|lắp bắp)|trông (?:rất )?đáng tin/,'phong thái'],
