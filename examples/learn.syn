@@ -1,0 +1,15 @@
+% Câu tự nhiên -> vị từ hai ngôi -> quan hệ suy ra.
+person(lan) --> [lan].
+person(minh) --> [minh].
+language(tieng_viet) --> [tiếng, việt].
+sentence(hoc(X,Y)) --> person(X), [học], language(Y), ['.'].
+
+text('Lan học tiếng Việt.').
+text('Minh học tiếng Việt.').
+hoc(X,Y) :- text(S), parse(S,sentence(hoc(X,Y))).
+ban_hoc(X,Y) :- hoc(X,L), hoc(Y,L), different(X,Y).
+
+ask parse('Lan học tiếng Việt.',sentence(P)).
+ask hoc(Ai,tieng_viet).
+ask ban_hoc(lan,Ban).
+ask hoc(lan,tieng_anh).

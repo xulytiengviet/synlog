@@ -1,0 +1,6 @@
+% Suy luận bắc cầu trên đồ thị hữu hạn không chu trình.
+edge(xã,huyện).
+edge(huyện,tỉnh).
+inside(X,Y) :- edge(X,Y).
+inside(X,Z) :- edge(X,Y), inside(Y,Z).
+ask inside(xã,Nơi).

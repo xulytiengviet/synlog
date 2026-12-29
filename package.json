@@ -1,0 +1,12 @@
+{
+  "name": "synlog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vietnamese symbolic NLP language powered by SWI-Prolog and CVNSS4.0",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "test": "node --test test.js",
+    "demo": "node synlog.js run examples/learn.syn",
+    "audit:cvnss": "node synlog.js audit"
+  }
+}

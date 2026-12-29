@@ -1,0 +1,7 @@
+ask cvnss(tiếng,Ma), code_trits(Ma,T).
+ask cvnss(W,tizb).
+ask rime(V,ily).
+ask conflict(K,yên,Cu,Moi,Nguon).
+ask trit(13,A,B,C).
+ask symbol(S,-1,-1,-1).
+ask tone(tiếng,T).

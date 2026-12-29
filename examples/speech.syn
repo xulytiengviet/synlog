@@ -1,0 +1,3 @@
+% Trích mã và thanh điệu theo vị trí trong câu.
+utterance(X,Ma,Thanh) --> [lan, nói], syllable(X,Ma,Thanh), ['.'].
+ask parse('Lan nói tiếng.',utterance(Tu,Ma,Thanh)), code_trits(Ma,Trit).
