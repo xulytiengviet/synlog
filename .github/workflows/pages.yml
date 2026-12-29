@@ -1,31 +1,21 @@
-name: Publish Synlog
+name: Check Synlog website
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: synlog-pages
-  cancel-in-progress: false
+  pages: read
 jobs:
-  publish:
+  verify:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check Pages configuration
+      - name: Verify website and workbook synchronization
+        run: |
+          node web/build.js
+          cmp dist/index.html index.html
+      - name: Read public Pages source
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' || gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq '.build_type'
-      - run: node web/build.js
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{html_url,source,build_type}'

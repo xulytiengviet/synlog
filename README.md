@@ -1,6 +1,6 @@
 # Synlog 1.1.0 · Symbolic Engine
 
-[Mở Synlog trên trình duyệt](https://xulytiengviet.github.io/synlog/) · Tạo bản HTML độc lập bằng `node web/build.js`. Mở `dist/index.html`.
+[Mở Synlog trên trình duyệt](https://xulytiengviet.github.io/synlog/) · Tạo bản HTML độc lập bằng `node web/build.js`. Mở `dist/index.html`. Khi cập nhật, chép tệp này vào `index.html` ở gốc kho trước khi đẩy lên main.
 
 Ngôn ngữ khai báo cho xử lý tiếng Việt. Một chương trình UTF-8 đuôi `.syn` mô tả văn phạm, sự kiện, luật Horn và truy vấn. Node.js nạp bảng CVNSS4.0. SWI-Prolog thực hiện hợp nhất, quay lui và phân tích DCG. Chạy ngoại tuyến sau khi cài hai runtime.
 

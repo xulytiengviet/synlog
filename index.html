@@ -1,0 +1,1323 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext x='5' y='33' font-size='38' fill='%23bd4224'%3ES%3C/text%3E%3C/svg%3E"><title>Synlog · Logic Reasoning Engine</title>
+<meta name="description" content="Thực hành suy luận logic bằng tiếng Việt. Lập bảng chân lý, xem chứng minh, giải 28 bài tập và chuyển đổi CVNSS4.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>:root{--paper:#f8f7f2;--ink:#182a38;--muted:#51606a;--red:#bd4224;--rule:#d9dcd6;--mono:"IBM Plex Mono",monospace;--title:Lora,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Be Vietnam Pro",Arial,sans-serif}a{color:inherit;text-decoration:none}p{color:var(--muted)}button,input,textarea,select,.btn{font:inherit;color:inherit;border:1px solid var(--rule);background:white;border-radius:8px;padding:9px 15px;max-width:100%}button,select,.btn,summary{cursor:pointer}button,.btn{font-size:14px;font-weight:500}button:hover,.btn:hover,select:hover{border-color:var(--red);color:var(--red)}:focus-visible{outline:3px solid #1b8275;outline-offset:2px}
+.wrap{width:min(1130px,90%);margin:auto}.line,.bar,nav,.actions,.title,.eyebrow,.btn,.logo,small,#tabs{display:flex;align-items:center;gap:16px}.line,.bar,.title{justify-content:space-between}.line,.actions,.title{flex-wrap:wrap}header{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}.bar{height:76px}.logo{font:600 28px var(--title);letter-spacing:-1.5px;gap:6px}nav{gap:32px}nav a,.repo{font-size:14px;font-weight:500}.repo{border:1px solid #bfc4c3;padding:7px 16px;border-radius:8px}nav a:hover,nav a.on,.repo:hover,.link,footer a,details a{color:var(--red)}#menu{display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:32px 0 40px;border-bottom:1px solid var(--rule)}.intro{padding:24px 0}.eyebrow,small,figcaption{font:500 12px var(--mono);letter-spacing:.08em;gap:10px}.eyebrow span{color:var(--red);background:#f8e8df;border-radius:5px;padding:4px 8px;letter-spacing:0}i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red)}h1,h2,h3{font:500 38px/1.22 var(--title);margin:0;letter-spacing:-.04em}h1{font-size:clamp(90px,10vw,142px);letter-spacing:-.078em;line-height:1.12;margin:9px 0 20px -5px}h1 span{color:var(--red)}.intro p{max-width:490px;font-size:18px;margin:0 0 30px}.btn,.primary{padding:13px 21px;justify-content:center}.primary{background:var(--red);color:white;border-color:var(--red)}.primary:hover{background:#9b301b;color:white}.btn b{font-size:21px;line-height:1}.btn:not(.primary){background:transparent;border-color:#c6c9c5}
+figure{margin:0;position:relative;background:radial-gradient(#bfc6bf 0.7px,transparent 1px) center/19px 19px}canvas{width:100%;display:block}figcaption{position:absolute;right:0;bottom:0;font-size:10px;background:var(--paper);padding:5px;color:var(--muted)}
+section{padding:52px 0 16px;scroll-margin-top:62px}.title{margin-bottom:22px}.title small{font:13px "Be Vietnam Pro",sans-serif;letter-spacing:0;color:var(--muted)}small i{background:#268169;box-shadow:0 0 0 4px #dbeee6}
+.box{border:1px solid var(--rule);border-radius:16px;background:white;box-shadow:0 4px 18px #12252d06;overflow:hidden}.split,.library,.steps{display:grid;grid-template-columns:1fr 1fr}.pane,aside,article,.steps div{padding:28px;min-width:0}.pane+.pane,article{border-left:1px solid var(--rule)}#tabs{padding:0 25px;gap:26px;border-bottom:1px solid var(--rule);flex-wrap:wrap}#tabs button{padding:18px 0;border:none;border-bottom:3px solid transparent;border-radius:0}#tabs .active{color:var(--red);border-color:var(--red)}label,strong{font-weight:600}.link{background:none;padding:6px 0;border:none}.pane textarea{display:block;resize:vertical;width:100%;margin:14px 0;padding:15px;background:#fcfbf8;font-size:17px}#expr{font:21px/1.5 var(--mono);height:90px}.output{background:#fcfcf9}#badge{background:#e3f2e9;color:#1c6452;font-size:13px;border-radius:6px;padding:4px 10px}#badge:empty{display:none}#keys{gap:7px;justify-content:flex-start}#keys button{font:18px var(--mono);padding:6px 13px}#tip,#status{font-size:13px}#result,article,#full{overflow-wrap:anywhere}#result{margin-top:18px;overflow:auto;max-height:395px}table{border-collapse:collapse;width:100%;text-align:center;font:15px var(--mono)}td,th{border:1px solid var(--rule);padding:9px}th{background:#f1f1eb}td:last-child{background:#e9f3ee;color:#11654d}td.no{background:#fcebe6;color:#ac4026}
+.library{grid-template-columns:310px 1fr}aside{padding:18px;background:#fcfcf9}aside .line{gap:6px}aside button{flex:1;padding:9px 4px}aside .active{background:var(--ink);color:white}input{width:100%;margin:14px 0;font-size:14px}#list{max-height:450px;overflow:auto}#list button{display:block;text-align:left;width:100%;padding:11px;border:0;background:none}#list .active{color:var(--red);background:#f9eae3}h3{font-size:26px;margin:14px 0}article small,.steps small{color:var(--red)}article .actions{margin:18px 0;gap:8px}article .actions button{padding:7px 13px}article .active{color:white;background:var(--red)}article textarea{width:100%;font-size:16px;margin:12px 0}#solution{margin:20px 0;padding:18px;background:var(--paper);border-radius:9px}pre,code{font:14px/1.7 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}pre{background:var(--ink);color:#fff;padding:16px;border-radius:9px}summary{font-weight:500}details{border-top:1px solid var(--rule);padding:18px 0}.steps{grid-template-columns:repeat(3,1fr);margin:22px 0;gap:16px}.steps div{background:white;border-radius:12px;border:1px solid var(--rule)}footer{margin-top:45px;background:#ecece6;padding:36px 0;font-size:14px}dialog{border:none;border-radius:16px;max-width:min(870px,95%);padding:0;color:inherit}dialog .line{position:sticky;top:0;background:white;padding:15px 24px;border-bottom:1px solid var(--rule)}#full{padding:24px}dialog::backdrop{background:#14283bb0}#full h2{font-size:30px;margin:18px 0}
+@media(max-width:920px){nav{gap:14px}nav a{font-size:13px}.intro p{font-size:16px}.hero{grid-template-columns:55% 45%}.btn{padding:11px 14px}.library{grid-template-columns:260px 1fr}.steps div{padding:17px}}
+@media(max-width:760px){.bar{height:64px;gap:12px}#menu{display:block;padding:6px 11px}.repo{margin-left:auto}nav{display:none;position:absolute;inset:64px 0 auto;padding:14px 5%;background:var(--paper);border-bottom:1px solid var(--rule)}nav.open{display:grid}nav a{font-size:16px;padding:5px}.hero,.library,.split,.steps{grid-template-columns:100%}.hero{padding:12px 0 19px}.intro{padding:20px 0 10px}.intro p{margin-bottom:21px}h1{font-size:clamp(75px,20vw,100px)}figure{width:min(100%,370px);margin:auto}.eyebrow{font-size:11px}.actions{gap:8px}.btn{font-size:13px;padding:11px 12px;gap:7px}h2{font-size:29px}section{padding-top:34px}.title{gap:10px}#tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:0 10px}#tabs button{padding:11px 0;font-size:13px}.pane,article{padding:17px}.pane+.pane,article{border:0;border-top:1px solid var(--rule)}#list{max-height:175px}input,select{font-size:16px}article{scroll-margin:70px}#expr{font-size:17px}#full{padding:16px}.line{gap:10px}.title small{font-size:12px}}
+</style></head>
+<body id="home">
+<header><div class="wrap bar"><a href="#home" class="logo"><svg width="36" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 9H14a7 7 0 0 0 0 14h12a4 4 0 0 1 0 8H8M8 35h18a8 8 0 0 0 0-16H14a3 3 0 0 1 0-6h18"/><circle cx="33" cy="9" r="4" fill="var(--red)" stroke="none"/></svg>Synlog</a>
+<nav id="nav"><a href="#home">Giới thiệu</a><a href="#lab">Mô phỏng</a><a href="#book">Bài tập</a><a href="#convert">CVNSS4.0</a><a href="#guide">Tài liệu</a></nav>
+<a class="repo" href="https://github.com/xulytiengviet/synlog">GitHub</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Trình đơn">☰</button></div></header>
+<main class="wrap">
+<div class="hero">
+<div class="intro"><div class="eyebrow"><i></i> LOGIC REASONING ENGINE <span>v1.1.0</span></div>
+<h1>Synlog<span>.</span></h1>
+<p>Khám phá logic bằng tiếng Việt. Từ một biểu thức, lập bảng chân lý, tìm phản ví dụ và theo dõi từng bước suy luận.</p>
+<div class="actions"><a class="btn primary" href="#lab">Chạy mô phỏng <b>→</b></a><a class="btn" href="#book">Xem 28 bài tập</a></div></div>
+<figure><canvas id="art" width="1200" height="840" aria-label="Minh họa nút ba lá bằng lưới đường cong"></canvas><figcaption>H. 01 &nbsp; / &nbsp; NÚT BA LÁ</figcaption></figure></div>
+<section id="lab">
+<div class="title"><h2>Phòng mô phỏng</h2><small><i></i> Xử lý trên thiết bị</small></div>
+<div class="box"><div id="tabs"></div><div class="split"><div class="pane">
+<div class="line"><label for="expr" id="label">Biểu thức</label><button class="link" id="reset">↺ Đặt lại</button></div>
+<textarea id="expr" rows="2" spellcheck="false"></textarea>
+<div id="keys" class="line"></div>
+<p id="tip"></p><button class="primary" id="run">▷ &nbsp; Chạy thử</button></div>
+<div class="pane output"><div class="line"><strong>Kết quả</strong><span id="badge"></span></div><div id="result" aria-live="polite"></div></div>
+</div></div></section>
+<section id="book"><div class="title"><h2>Bài tập & lời giải</h2><button class="link" id="read">Đọc toàn bộ ↗</button></div>
+<p>Theo giáo trình <em>Logic học</em> của PGS.TS. Phạm Đình Nghiệm (2004), trang 171–179. Lời giải tham khảo do dự án biên soạn và tính toán.</p>
+<div class="library box"><aside><div class="line"><button id="practice">28 bài tập</button><button id="review">38 câu ôn</button></div>
+<input type="search" id="search" placeholder="Tìm theo số hoặc nội dung…" aria-label="Tìm bài"><div id="list"></div></aside>
+<article id="detail" tabindex="-1"></article></div></section>
+<section id="convert"><h2>Chuyển đổi CVNSS4.0</h2>
+<p>Nhập vào một trong hai ô để chuyển đổi song song. Văn bản được xử lý ngay trên máy của bạn.</p>
+<div class="box split">
+<div class="pane"><div class="line"><label for="vi">Tiếng Việt</label><button data-copy="vi" class="link">Sao chép</button></div><textarea id="vi" rows="5">Tiếng Việt rất đẹp.</textarea></div>
+<div class="pane"><div class="line"><label for="cv">CVNSS4.0</label><button data-copy="cv" class="link">Sao chép</button></div><textarea rows="5" id="cv" spellcheck="false"></textarea></div>
+</div><div class="line"><p id="status" role="status"></p><button class="link" id="clear">Xóa cả hai</button></div>
+<details><summary>Phạm vi chuyển đổi và quyền tác giả</summary><p>Bản 5.1.0-embed giữ lại 815 ánh xạ và ghi nhận 63 xung đột. Một số từ được giữ nguyên hoặc thay đổi vị trí dấu. Hãy giữ bản gốc để đối chiếu.</p><p class="credit"></p></details></section>
+<section id="guide"><h2>Kiến trúc & cách dùng</h2>
+<p>Synlog là ngôn ngữ khai báo cho xử lý tiếng Việt. Bản web chạy trực tiếp các mô-đun logic JavaScript. Trình chạy tệp .syn trên máy tính dùng thêm SWI-Prolog.</p>
+<div class="steps">
+<div><small>01 / ĐẦU VÀO</small><h3>Biểu diễn</h3>Chuẩn hóa Unicode và phân tích biểu thức. CVNSS4.0 ánh xạ âm tiết thành ký hiệu, Base27 biểu diễn 27 giá trị bằng ba trit.</div>
+<div><small>02 / XỬ LÝ</small><h3>Suy luận</h3>Lõi logic duyệt phép gán, hợp giải hoặc tìm mô hình. Với tệp .syn, SWI-Prolog thực hiện hợp nhất và quay lui theo văn phạm DCG.</div>
+<div><small>03 / ĐẦU RA</small><h3>Kiểm chứng</h3>Đọc bảng chân lý và phản ví dụ trên web. Dùng CLI để lấy dữ liệu JSON hoặc xuất vết chứng minh cho từng bài.</div>
+</div>
+<details open><summary>Bắt đầu với Synlog</summary><p>Chọn chế độ trong phòng mô phỏng, sửa ví dụ rồi nhấn Chạy thử. Trong thư viện, chọn bài và tiểu mục để tự làm trước khi xem lời giải. Với bài tự luận, dùng đáp án để đối chiếu lập luận.</p></details>
+<details><summary>Chạy ngoại tuyến với Node.js và SWI-Prolog</summary><p>Cài Node.js 18+ và SWI-Prolog 9.x có trong PATH. Mở terminal và chạy các lệnh sau.</p>
+<pre>git clone https://github.com/xulytiengviet/synlog.git
+cd synlog
+npm test
+node synlog.js run examples/logic.syn
+node synlog.js book 24a</pre><a href="https://github.com/xulytiengviet/synlog#readme">Đặc tả ngôn ngữ ↗</a></details>
+</section></main>
+<footer><div class="wrap"><div class="line"><strong>Synlog v1.1.0</strong><span>Long Ngô phát triển · <a href="https://github.com/xulytiengviet/synlog/blob/main/LICENSE">Giấy phép MIT</a></span></div>
+<p class="credit">Chữ VN Song Song 4.0 (CVNSS4.0) do Kiều Trường Lâm và Trần Tư Bình đồng tác giả, được cấp bản quyền tác giả số 1850/2020/QTG ngày 25/3/2020.</p><p>MIT áp dụng cho phần mềm Synlog. Giáo trình và hệ chữ thuộc quyền của các tác giả tương ứng.</p></div></footer>
+<dialog id="reader"><div class="line"><strong>Lời giải tham khảo</strong><button id="close">Đóng ×</button></div><div id="full"></div></dialog>
+<script>/*
+ * CVNSS Bijective Codec — Single-File Embeddable Edition
+ * Version: 5.1.0-embed
+ * License: MIT
+ *
+ * Embed:
+ *   <script src="cvnss5.1.embed.js">< /script>
+ *   → window.CVNSS (primary bijective API)
+ *   → window.CVNSSConverter (legacy-compatible API)
+ *
+ * Node:
+ *   const CVNSS = require("./cvnss5.1.embed.js");
+ *
+ * Contract:
+ *   decode(encode(t)) === t   for all canonical Vietnamese t
+ *   encode(decode(c)) === c   for all valid codes c
+ *   Zero silent overwrites (collision detected at build time)
+ *   Strict mode preserves Unicode variants via '~' marker
+ */
+(function (root) {
+  "use strict";
+
+  // =========================================================================
+  // CONFIG
+  // =========================================================================
+  const VERSION = "5.1.0-embed";
+  const VARIANT_MARKER = "~";
+  const VERIFY_ON_INIT = false; // set true for dev, false for prod
+
+  // =========================================================================
+  // DATA — Format: [cqn, code] where code = cvn = cvss (verified for dataset)
+  // =========================================================================
+  const BASE_ROWS = [
+    ["a","a"],["à","al"],["ả","az"],["ã","as"],["á","aj"],["ạ","ar"],
+    ["oa","oa"],["òa","oal"],["ỏa","oaz"],["õa","oas"],["óa","oaj"],["ọa","oar"],
+    ["oà","oal"],["oả","oaz"],["oã","oas"],["oá","oaj"],["oạ","oar"],
+    ["oác","osj"],["oạc","osr"],["oách","oakj"],["oạch","oakr"],
+    ["oai","ojp"],["oài","ojl"],["oải","ojz"],["oãi","ojs"],["oái","ojj"],["oại","ojr"],
+    ["oao","owp"],["oào","owl"],["oảo","owz"],["oão","ows"],["oáo","owj"],["oạo","owr"],
+    ["oáp","ofj"],["oạp","ofr"],["oát","odj"],["oạt","odr"],
+    ["oắt","adx"],["oặt","adh"],["oắc","asx"],["oặc","ash"],
+    ["oăn","alo"],["oằn","alk"],["oẳn","alv"],["oẵn","alw"],["oắn","alx"],["oặn","alh"],
+    ["oăm","avo"],["oằm","avk"],["oẳm","avv"],["oẵm","avw"],["oắm","avx"],["oặm","avh"],
+    ["oăng","azo"],["oằng","azk"],["oẳng","azv"],["oẵng","azw"],["oắng","azx"],["oặng","azh"],
+    ["oay","ajp"],["oày","ajl"],["oảy","ajz"],["oãy","ajs"],["oáy","ajj"],["oạy","ajr"],
+    ["ác","ac"],["ạc","acr"],["ách","akj"],["ạch","akr"],
+    ["ai","ai"],["ài","ail"],["ải","aiz"],["ãi","ais"],["ái","aij"],["ại","air"],
+    ["am","am"],["àm","aml"],["ảm","amz"],["ãm","ams"],["ám","amj"],["ạm","amr"],
+    ["an","an"],["àn","anl"],["ản","anz"],["ãn","ans"],["án","anj"],["ạn","anr"],
+    ["oan","olp"],["oàn","oll"],["oản","olz"],["oãn","ols"],["oán","olj"],["oạn","olr"],
+    ["oanh","oahp"],["oành","oahl"],["oảnh","oahz"],["oãnh","oahs"],["oánh","oahj"],["oạnh","oahr"],
+    ["ang","agp"],["àng","agl"],["ảng","agz"],["ãng","ags"],["áng","agj"],["ạng","agr"],
+    ["oang","ozp"],["oàng","ozl"],["oảng","ozz"],["oãng","ozs"],["oáng","ozj"],["oạng","ozr"],
+    ["anh","ahp"],["ành","ahl"],["ảnh","ahz"],["ãnh","ahs"],["ánh","ahj"],["ạnh","ahr"],
+    ["ao","ao"],["ào","aol"],["ảo","aoz"],["ão","aos"],["áo","aoj"],["ạo","aor"],
+    ["áp","ap"],["ạp","apr"],["át","at"],["ạt","atr"],
+    ["au","au"],["àu","aul"],["ảu","auz"],["áu","auj"],["ạu","aur"],
+    ["ay","ay"],["ày","ayl"],["ảy","ayz"],["ãy","ays"],["áy","ayj"],["ạy","ayr"],
+    ["ắc","acx"],["ặc","ach"],
+    ["ăm","amo"],["ằm","amk"],["ẳm","amv"],["ẵm","amw"],["ắm","amx"],["ặm","amh"],
+    ["ăn","ano"],["ằn","ank"],["ẳn","anv"],["ẵn","anw"],["ắn","anx"],["ặn","anh"],
+    ["ăng","ago"],["ằng","agk"],["ẳng","agv"],["ẵng","agw"],["ắng","agx"],["ặng","agh"],
+    ["ắp","apx"],["ặp","aph"],["ắt","atx"],["ặt","ath"],
+    ["ấc","acb"],["ậc","acf"],
+    ["âm","amy"],["ầm","amd"],["ẩm","amq"],["ẫm","amg"],["ấm","amb"],["ậm","amf"],
+    ["ân","any"],["ần","and"],["ẩn","anq"],["ẫn","ang"],["ấn","anb"],["ận","anf"],
+    ["âng","agy"],["ầng","agd"],["ẩng","agq"],["ẫng","agg"],["ấng","agb"],["ậng","agf"],
+    ["uân","aly"],["uần","ald"],["uẩn","alq"],["uẫn","alg"],["uấn","alb"],["uận","alf"],
+    ["uâng","azy"],["uầng","azd"],["uẩng","azq"],["uẫng","azg"],["uấng","azb"],["uậng","azf"],
+    ["ấp","apb"],["ập","apf"],["ất","atb"],["ật","atf"],
+    ["uất","adb"],["uật","adf"],
+    ["âu","auy"],["ầu","aud"],["ẩu","auq"],["ẫu","aug"],["ấu","aub"],["ậu","auf"],
+    ["ây","ayy"],["ầy","ayd"],["ẩy","ayq"],["ẫy","ayg"],["ấy","ayb"],["ậy","ayf"],
+    ["uây","ajy"],["uầy","ajd"],["uẩy","ajq"],["uẫy","ajg"],["uấy","ajb"],["uậy","ajf"],
+    ["e","e"],["è","el"],["ẻ","ez"],["ẽ","es"],["é","ej"],["ẹ","er"],
+    ["oe","oe"],["òe","oel"],["ỏe","oez"],["õe","oes"],["óe","oej"],["ọe","oer"],
+    ["éc","ec"],["ẹc","ecr"],
+    ["em","em"],["èm","eml"],["ẻm","emz"],["ẽm","ems"],["ém","emj"],["ẹm","emr"],
+    ["en","en"],["èn","enl"],["ẻn","enz"],["ẽn","ens"],["én","enj"],["ẹn","enr"],
+    ["oen","elp"],["oèn","ell"],["oẻn","elz"],["oẽn","els"],["oén","elj"],["oẹn","elr"],
+    ["eng","egp"],["èng","egl"],["ẻng","egz"],["ẽng","egs"],["éng","egj"],["ẹng","egr"],
+    ["eo","eo"],["èo","eol"],["ẻo","eoz"],["ẽo","eos"],["éo","eoj"],["ẹo","eor"],
+    ["oeo","ewp"],["oèo","ewl"],["oẻo","ewz"],["oẽo","ews"],["oéo","ewj"],["oẹo","ewr"],
+    ["ép","ep"],["ẹp","epr"],["ét","et"],["ẹt","etr"],
+    ["oét","edj"],["oẹt","edr"],
+    ["ê","ey"],["ề","ed"],["ể","eq"],["ễ","eg"],["ế","eb"],["ệ","ef"],
+    ["uê","uey"],["uề","ued"],["uể","ueq"],["uễ","ueg"],["uế","ueb"],["uệ","uef"],
+    ["ếch","ekb"],["ệch","ekf"],["uếch","uekb"],["uệch","uekf"],
+    ["êm","emy"],["ềm","emd"],["ểm","emq"],["ễm","emg"],["ếm","emb"],["ệm","emf"],
+    ["ên","eny"],["ền","end"],["ển","enq"],["ễn","eng"],["ến","enb"],["ện","enf"],
+    ["ênh","ehy"],["ềnh","ehd"],["ểnh","ehq"],["ễnh","ehg"],["ếnh","ehb"],["ệnh","ehf"],
+    ["uênh","uehy"],["uềnh","uehd"],["uểnh","uehq"],["uễnh","uehg"],["uếnh","uehb"],["uệnh","uehf"],
+    ["ếp","epb"],["ệp","epf"],["ết","etb"],["ệt","etf"],
+    ["êu","euy"],["ều","eud"],["ểu","euq"],["ễu","eug"],["ếu","eub"],["ệu","euf"],
+    ["i","i"],["ì","il"],["ỉ","iz"],["ĩ","is"],["í","ij"],["ị","ir"],
+    ["uy","y"],["ùy","yl"],["ủy","yz"],["ũy","ys"],["úy","yj"],["ụy","yr"],
+    ["uỳ","yl"],["uỷ","yz"],["uỹ","ys"],["uý","yj"],["uỵ","yr"],
+    ["ia","ia"],["ìa","ial"],["ỉa","iaz"],["ĩa","ias"],["ía","iaj"],["ịa","iar"],
+    ["uya","ya"],["íc","ic"],["ích","ikj"],["ịch","ikr"],
+    ["uých","ykj"],["uỵch","ykr"],
+    ["iếc","isb"],["iệc","isf"],
+    ["iêm","ivy"],["iềm","ivd"],["iểm","ivq"],["iễm","ivg"],["iếm","ivb"],["iệm","ivf"],
+    ["iên","ily"],["iền","ild"],["iển","ilq"],["iễn","ilg"],["iến","ilb"],["iện","ilf"],
+    ["uyên","yly"],["uyền","yld"],["uyển","ylq"],["uyễn","ylg"],["uyến","ylb"],["uyện","ylf"],
+    ["iêng","izy"],["iềng","izd"],["iểng","izq"],["iễng","izg"],["iếng","izb"],["iệng","izf"],
+    ["iếp","ifb"],["iệp","iff"],["iết","idb"],["iệt","idf"],
+    ["uyết","ydb"],["uyệt","ydf"],
+    ["iêu","iwy"],["iều","iwd"],["iểu","iwq"],["iễu","iwg"],["iếu","iwb"],["iệu","iwf"],
+    ["yêt","idy"],["yệt","idf"],
+    ["yên","ily"],["yền","ild"],["yển","ilq"],["yễn","ilg"],["yến","ilb"],["yện","ilf"],
+    ["yêm","ivy"],["yềm","ivd"],["yểm","ivq"],["yễm","ivg"],["yếm","ivb"],["yệm","ivf"],
+    ["yêng","izy"],["yềng","izd"],["yểng","izq"],["yễng","izg"],["yếng","izb"],["yệng","izf"],
+    ["yêu","iwy"],["yều","iwd"],["yểu","iwq"],["yễu","iwg"],["yếu","iwb"],["yệu","iwf"],
+    ["im","im"],["ìm","iml"],["ỉm","imz"],["ĩm","ims"],["ím","imj"],["ịm","imr"],
+    ["in","in"],["ìn","inl"],["ỉn","inz"],["ĩn","ins"],["ín","inj"],["ịn","inr"],
+    ["inh","ihp"],["ình","ihl"],["ỉnh","ihz"],["ĩnh","ihs"],["ính","ihj"],["ịnh","ihr"],
+    ["uynh","yhp"],["uỳnh","yhl"],["uỷnh","yhz"],["uỹnh","yhs"],["uýnh","yhj"],["uỵnh","yhr"],
+    ["íp","ip"],["ịp","ipr"],["uýp","yp"],["uỵp","ypr"],
+    ["ít","it"],["ịt","itr"],["uýt","yt"],["uỵt","ytr"],
+    ["iu","iu"],["ìu","iul"],["ỉu","iuz"],["ĩu","ius"],["íu","iuj"],["ịu","iur"],
+    ["uyu","yu"],["uỳu","yul"],["uỷu","yuz"],["uỹu","yus"],["uýu","yuj"],["uỵu","yur"],
+    ["uỳn","ynl"],["uỷn","ynz"],["uỹn","yns"],["uýn","ynj"],["uỵn","ynr"],
+    ["o","o"],["ò","ol"],["ỏ","oz"],["õ","os"],["ó","oj"],["ọ","or"],
+    ["óc","oc"],["ọc","ocr"],
+    ["oi","oi"],["òi","oil"],["ỏi","oiz"],["õi","ois"],["ói","oij"],["ọi","oir"],
+    ["om","om"],["òm","oml"],["ỏm","omz"],["õm","oms"],["óm","omj"],["ọm","omr"],
+    ["on","on"],["òn","onl"],["ỏn","onz"],["õn","ons"],["ón","onj"],["ọn","onr"],
+    ["ong","ogp"],["òng","ogl"],["ỏng","ogz"],["õng","ogs"],["óng","ogj"],["ọng","ogr"],
+    ["oóc","ooc"],
+    ["oong","oog"],["oòng","oogl"],["oỏng","oogz"],["oõng","oogs"],["oóng","oogj"],["oọng","oogr"],
+    ["óp","op"],["ọp","opr"],["ót","ot"],["ọt","otr"],
+    ["ô","oy"],["ồ","od"],["ổ","oq"],["ỗ","og"],["ố","ob"],["ộ","of"],
+    ["ốc","ocb"],["ộc","ocf"],
+    ["ôi","oiy"],["ồi","oid"],["ổi","oiq"],["ỗi","oig"],["ối","oib"],["ội","oif"],
+    ["ôm","omy"],["ồm","omd"],["ổm","omq"],["ỗm","omg"],["ốm","omb"],["ộm","omf"],
+    ["ôn","ony"],["ồn","ond"],["ổn","onq"],["ỗn","ong"],["ốn","onb"],["ộn","onf"],
+    ["ông","ogy"],["ồng","ogd"],["ổng","ogq"],["ỗng","ogg"],["ống","ogb"],["ộng","ogf"],
+    ["ốp","opb"],["ộp","opf"],["ốt","otb"],["ột","otf"],
+    ["ơ","oo"],["ờ","ok"],["ở","ov"],["ỡ","ow"],["ớ","ox"],["ợ","oh"],
+    ["ơi","oio"],["ời","oik"],["ởi","oiv"],["ỡi","oiw"],["ới","oix"],["ợi","oih"],
+    ["ơm","omo"],["ờm","omk"],["ởm","omv"],["ỡm","omw"],["ớm","omx"],["ợm","omh"],
+    ["ơn","ono"],["ờn","onk"],["ởn","onv"],["ỡn","onw"],["ớn","onx"],["ợn","onh"],
+    ["ơng","ogo"],["ờng","ogk"],["ởng","ogv"],["ỡng","ogw"],["ớng","ogx"],["ợng","ogh"],
+    ["ớp","opx"],["ợp","oph"],["ớt","otx"],["ợt","oth"],
+    ["u","u"],["ù","ul"],["ủ","uz"],["ũ","us"],["ú","uj"],["ụ","ur"],
+    ["ua","ua"],["ùa","ual"],["ủa","uaz"],["ũa","uas"],["úa","uaj"],["ụa","uar"],
+    ["úc","uc"],["ục","ucr"],
+    ["ui","ui"],["ùi","uil"],["ủi","uiz"],["ũi","uis"],["úi","uij"],["ụi","uir"],
+    ["um","um"],["ùm","uml"],["ủm","umz"],["ũm","ums"],["úm","umj"],["ụm","umr"],
+    ["un","un"],["ùn","unl"],["ủn","unz"],["ũn","uns"],["ún","unj"],["ụn","unr"],
+    ["ung","ugp"],["ùng","ugl"],["ủng","ugz"],["ũng","ugs"],["úng","ugj"],["ụng","ugr"],
+    ["uơ","uoo"],["uờ","uok"],["uở","uov"],["uỡ","uow"],["uớ","uox"],["uợ","uoh"],
+    ["uơn","olo"],["uờn","olk"],["uởn","olv"],["uỡn","olw"],["uớn","olx"],["uợn","olh"],
+    ["uớt","odx"],["uợt","odh"],
+    ["uốc","usb"],["uộc","usf"],
+    ["uôi","ujy"],["uồi","ujd"],["uổi","ujq"],["uỗi","ujg"],["uối","ujb"],["uội","ujf"],
+    ["uôm","uvy"],["uồm","uvd"],["uổm","uvq"],["uỗm","uvg"],["uốm","uvb"],["uộm","uvf"],
+    ["uôn","uly"],["uồn","uld"],["uổn","ulq"],["uỗn","ulg"],["uốn","ulb"],["uộn","ulf"],
+    ["uông","uzy"],["uồng","uzd"],["uổng","uzq"],["uỗng","uzg"],["uống","uzb"],["uộng","uzf"],
+    ["uốt","udb"],["uột","udf"],["uốp","ufb"],["uộp","uff"],
+    ["úp","up"],["ụp","upr"],["út","ut"],["ụt","utr"],
+    ["ư","uo"],["ừ","uk"],["ử","uv"],["ữ","uw"],["ứ","ux"],["ự","uh"],
+    ["ưa","uao"],["ừa","uak"],["ửa","uav"],["ữa","uaw"],["ứa","uax"],["ựa","uah"],
+    ["ức","ucx"],["ực","uch"],
+    ["ưi","uio"],["ừi","uik"],["ửi","uiv"],["ữi","uiw"],["ứi","uix"],["ựi","uih"],
+    ["ưm","umo"],["ừm","umk"],["ửm","umv"],["ữm","umw"],["ứm","umx"],["ựm","umh"],
+    ["ưn","uno"],["ừn","unk"],["ửn","unv"],["ữn","unw"],["ứn","unx"],["ựn","unh"],
+    ["ưng","ugo"],["ừng","ugk"],["ửng","ugv"],["ững","ugw"],["ứng","ugx"],["ựng","ugh"],
+    ["ước","usx"],["ược","ush"],
+    ["ươi","ujo"],["ười","ujk"],["ưởi","ujv"],["ưỡi","ujw"],["ưới","ujx"],["ượi","ujh"],
+    ["ươm","uvo"],["ườm","uvk"],["ưởm","uvv"],["ưỡm","uvw"],["ướm","uvx"],["ượm","uvh"],
+    ["ươn","ulo"],["ườn","ulk"],["ưởn","ulv"],["ưỡn","ulw"],["ướn","ulx"],["ượn","ulh"],
+    ["ương","uzo"],["ường","uzk"],["ưởng","uzv"],["ưỡng","uzw"],["ướng","uzx"],["ượng","uzh"],
+    ["ướp","ufx"],["ượp","ufh"],["ướt","udx"],["ượt","udh"],
+    ["ươu","uwo"],["ườu","uwk"],["ưởu","uwv"],["ưỡu","uww"],["ướu","uwx"],["ượu","uwh"],
+    ["ứt","utx"],["ựt","uth"],
+    ["ưu","uuo"],["ừu","uuk"],["ửu","uuv"],["ữu","uuw"],["ứu","uux"],["ựu","uuh"],
+    ["y","i"],["ỳ","il"],["ỷ","iz"],["ỹ","is"],["ý","ij"],["ỵ","ir"],
+    ["ỳa","ial"],["ỷa","iaz"],["ỹa","ias"],["ýa","iaj"],["ỵa","iar"]
+  ];
+
+  const PATCH_54 = [
+    ["uyêt","ydy"],["uyết","ydb"],["uyềt","ydd"],["uyểt","ydq"],["uyễt","ydg"],["uyệt","ydf"],
+    ["uyên","yly"],["uyến","ylb"],["uyền","yld"],["uyển","ylq"],["uyễn","ylg"],["uyện","ylf"],
+    ["iêt","idy"],["iết","idb"],["iềt","idd"],["iểt","idq"],["iễt","idg"],["iệt","idf"],
+    ["iêp","ify"],["iếp","ifb"],["iềp","ifd"],["iểp","ifq"],["iễp","ifg"],["iệp","iff"],
+    ["iêc","isy"],["iếc","isb"],["iềc","isd"],["iểc","isq"],["iễc","isg"],["iệc","isf"],
+    ["iên","ily"],["iến","ilb"],["iền","ild"],["iển","ilq"],["iễn","ilg"],["iện","ilf"],
+    ["iêm","ivy"],["iếm","ivb"],["iềm","ivd"],["iểm","ivq"],["iễm","ivg"],["iệm","ivf"],
+    ["iêng","izy"],["iếng","izb"],["iềng","izd"],["iểng","izq"],["iễng","izg"],["iệng","izf"],
+    ["iêu","iwy"],["iếu","iwb"],["iều","iwd"],["iểu","iwq"],["iễu","iwg"],["iệu","iwf"],
+    ["yêt","idy"],["yết","idb"],["yềt","idd"],["yểt","idq"],["yễt","idg"],["yệt","idf"],
+    ["yên","ily"],["yến","ilb"],["yền","ild"],["yển","ilq"],["yễn","ilg"],["yện","ilf"],
+    ["yêm","ivy"],["yếm","ivb"],["yềm","ivd"],["yểm","ivq"],["yễm","ivg"],["yệm","ivf"],
+    ["yêng","izy"],["yếng","izb"],["yềng","izd"],["yểng","izq"],["yễng","izg"],["yệng","izf"],
+    ["yêu","iwy"],["yếu","iwb"],["yều","iwd"],["yểu","iwq"],["yễu","iwg"],["yệu","iwf"],
+    ["uôt","udy"],["uốt","udb"],["uồt","udd"],["uổt","udq"],["uỗt","udg"],["uột","udf"],
+    ["uôc","usy"],["uốc","usb"],["uồc","usd"],["uổc","usq"],["uỗc","usg"],["uộc","usf"],
+    ["uôn","uly"],["uốn","ulb"],["uồn","uld"],["uổn","ulq"],["uỗn","ulg"],["uộn","ulf"],
+    ["uôm","uvy"],["uốm","uvb"],["uồm","uvd"],["uổm","uvq"],["uỗm","uvg"],["uộm","uvf"],
+    ["uông","uzy"],["uống","uzb"],["uồng","uzd"],["uổng","uzq"],["uỗng","uzg"],["uộng","uzf"],
+    ["uôi","ujy"],["uối","ujb"],["uồi","ujd"],["uổi","ujq"],["uỗi","ujg"],["uội","ujf"],
+    ["ươt","udo"],["ướt","udx"],["ườt","udk"],["ưởt","udv"],["ưỡt","udw"],["ượt","udh"],
+    ["ươp","ufo"],["ướp","ufx"],["ườp","ufk"],["ưởp","ufv"],["ưỡp","ufw"],["ượp","ufh"],
+    ["ươc","uso"],["ước","usx"],["ườc","usk"],["ưởc","usv"],["ưỡc","usw"],["ược","ush"],
+    ["ươn","ulo"],["ướn","ulx"],["ườn","ulk"],["ưởn","ulv"],["ưỡn","ulw"],["ượn","ulh"],
+    ["ươm","uvo"],["ướm","uvx"],["ườm","uvk"],["ưởm","uvv"],["ưỡm","uvw"],["ượm","uvh"],
+    ["ương","uzo"],["ướng","uzx"],["ường","uzk"],["ưởng","uzv"],["ưỡng","uzw"],["ượng","uzh"],
+    ["ươu","uwo"],["ướu","uwx"],["ườu","uwk"],["ưởu","uwv"],["ưỡu","uww"],["ượu","uwh"],
+    ["ươi","ujo"],["ưới","ujx"],["ười","ujk"],["ưởi","ujv"],["ưỡi","ujw"],["ượi","ujh"],
+    ["uât","ady"],["uất","adb"],["uầt","add"],["uẩt","adq"],["uẫt","adg"],["uật","adf"],
+    ["uân","aly"],["uấn","alb"],["uần","ald"],["uẩn","alq"],["uẫn","alg"],["uận","alf"],
+    ["uâng","azy"],["uấng","azb"],["uầng","azd"],["uẩng","azq"],["uẫng","azg"],["uậng","azf"],
+    ["uây","ajy"],["uấy","ajb"],["uầy","ajd"],["uẩy","ajq"],["uẫy","ajg"],["uậy","ajf"],
+    ["uơt","odo"],["uớt","odx"],["uờt","odk"],["uởt","odv"],["uỡt","odw"],["uợt","odh"],
+    ["uơn","olo"],["uớn","olx"],["uờn","olk"],["uởn","olv"],["uỡn","olw"],["uợn","olh"],
+    ["uơi","ojo"],["uới","ojx"],["uời","ojk"],["uởi","ojv"],["uỡi","ojw"],["uợi","ojh"],
+    ["oăt","ado"],["oắt","adx"],["oằt","adk"],["oẳt","adv"],["oẵt","adw"],["oặt","adh"],
+    ["oăp","afo"],["oắp","afx"],["oằp","afk"],["oẳp","afv"],["oẵp","afw"],["oặp","afh"],
+    ["oăc","aso"],["oắc","asx"],["oằc","ask"],["oẳc","asv"],["oẵc","asw"],["oặc","ash"],
+    ["oăn","alo"],["oắn","alx"],["oằn","alk"],["oẳn","alv"],["oẵn","alw"],["oặn","alh"],
+    ["oăm","avo"],["oắm","avx"],["oằm","avk"],["oẳm","avv"],["oẵm","avw"],["oặm","avh"],
+    ["oăng","azo"],["oắng","azx"],["oằng","azk"],["oẳng","azv"],["oẵng","azw"],["oặng","azh"],
+    ["oet","ed"],["oét","edj"],["oèt","edl"],["oẻt","edz"],["oẽt","eds"],["oẹt","edr"],
+    ["oen","elp"],["oén","elj"],["oèn","ell"],["oẻn","elz"],["oẽn","els"],["oẹn","elr"],
+    ["oem","evp"],["oém","evj"],["oèm","evl"],["oẻm","evz"],["oẽm","evs"],["oẹm","evr"],
+    ["oeo","ewp"],["oéo","ewj"],["oèo","ewl"],["oẻo","ewz"],["oẽo","ews"],["oẹo","ewr"],
+    ["oat","od"],["oát","odj"],["oàt","odl"],["oảt","odz"],["oãt","ods"],["oạt","odr"],
+    ["oap","of"],["oáp","ofj"],["oàp","ofl"],["oảp","ofz"],["oãp","ofs"],["oạp","ofr"],
+    ["oac","os"],["oác","osj"],["oàc","osl"],["oảc","osz"],["oãc","oss"],["oạc","osr"],
+    ["oan","olp"],["oán","olj"],["oàn","oll"],["oản","olz"],["oãn","ols"],["oạn","olr"],
+    ["oam","ovp"],["oám","ovj"],["oàm","ovl"],["oảm","ovz"],["oãm","ovs"],["oạm","ovr"],
+    ["oang","ozp"],["oáng","ozj"],["oàng","ozl"],["oảng","ozz"],["oãng","ozs"],["oạng","ozr"],
+    ["oao","owp"],["oáo","owj"],["oào","owl"],["oảo","owz"],["oão","ows"],["oạo","owr"],
+    ["oai","ojp"],["oái","ojj"],["oài","ojl"],["oải","ojz"],["oãi","ojs"],["oại","ojr"],
+    ["oay","ajp"],["oáy","ajj"],["oày","ajl"],["oảy","ajz"],["oãy","ajs"],["oạy","ajr"]
+  ];
+
+  const PATCH_56 = [
+    ["oec","es"],["oéc","esj"],["oèc","esl"],["oẻc","esz"],["oẽc","ess"],["oẹc","esr"],
+    ["oeng","ezp"],["oéng","ezj"],["oèng","ezl"],["oẻng","ezz"],["oẽng","ezs"],["oẹng","ezr"]
+  ];
+
+  // =========================================================================
+  // SHORT-CODE FIXES (5 collisions resolved by reassignment)
+  // =========================================================================
+  const SHORT_CODE_FIXES = Object.freeze({
+    "od":"oad","odj":"oadj","odl":"oadl","odz":"oadz","ods":"oads","odr":"oadr",
+    "ed":"oed","edj":"oedj","edl":"oedl","edz":"oedz","eds":"oeds","edr":"oedr",
+    "es":"oec","esj":"oecj","esl":"oecl","esz":"oecz","ess":"oecs","esr":"oecr",
+    "of":"oap","ofj":"oapj","ofl":"oapl","ofz":"oapz","ofs":"oaps","ofr":"oapr",
+    "os":"oac","osj":"oacj","osl":"oacl","osz":"oacz","oss":"oacs","osr":"oacr"
+  });
+
+  // =========================================================================
+  // INITIALS & VOWEL GROUPS
+  // =========================================================================
+  const INITIAL_PAIRS = Object.freeze([
+    ["ngh","w"],["ng","w"],["ph","f"],["qu","q"],["kh","k"],["gi","j"],
+    ["gh","g"],["k","c"],["d","z"],["đ","d"],["ch","ch"],["nh","nh"],
+    ["th","th"],["tr","tr"],["b","b"],["c","c"],["g","g"],["h","h"],
+    ["l","l"],["m","m"],["n","n"],["r","r"],["s","s"],["t","t"],
+    ["v","v"],["x","x"]
+  ]);
+  const CVN_INITIALS = INITIAL_PAIRS.slice().sort((a,b)=>b[0].length-a[0].length);
+  const CVN_CODE_INITIALS = Array.from(new Set(INITIAL_PAIRS.map(p=>p[1])))
+    .sort((a,b)=>b.length-a.length);
+  const CQN_TO_CVN = new Map(INITIAL_PAIRS);
+
+  const BASE_VOWEL_GROUPS = Object.freeze([
+    "aàảãáạ","ăằẳẵắặ","âầẩẫấậ","eèẻẽéẹ","êềểễếệ",
+    "iìỉĩíị","oòỏõóọ","ôồổỗốộ","ơờởỡớợ",
+    "uùủũúụ","ưừửữứự","yỳỷỹýỵ"
+  ]);
+  const I_TO_Y = { "i":"y","ì":"ỳ","ỉ":"ỷ","ĩ":"ỹ","í":"ý","ị":"ỵ" };
+  const Y_TO_I = { "ỳ":"ì","ỷ":"ỉ","ỹ":"ĩ","ý":"í","ỵ":"ị" };
+
+  // =========================================================================
+  // TONE POSITION NORMALIZATION (old → new style 1984/2003)
+  // =========================================================================
+  const TONE_POSITION_MAP = [
+    ["òa","oà"],["óa","oá"],["ỏa","oả"],["õa","oã"],["ọa","oạ"],
+    ["ùy","uỳ"],["úy","uý"],["ủy","uỷ"],["ũy","uỹ"],["ụy","uỵ"],
+    ["òe","oè"],["óe","oé"],["ỏe","oẻ"],["õe","oẽ"],["ọe","oẹ"]
+  ];
+
+  // =========================================================================
+  // CASE HELPERS
+  // =========================================================================
+  function isAllUpper(word) {
+    return /\p{L}/u.test(word) && word === word.toLocaleUpperCase("vi-VN");
+  }
+  function applyCase(source, value) {
+    if (!value) return value;
+    if (isAllUpper(source)) return value.toLocaleUpperCase("vi-VN");
+    const first = source[0] || "";
+    if (first === first.toLocaleUpperCase("vi-VN") && first !== first.toLocaleLowerCase("vi-VN")) {
+      return value[0].toLocaleUpperCase("vi-VN") + value.slice(1);
+    }
+    return value;
+  }
+  function replaceCaseAware(text, from, to) {
+    let s = text.split(from).join(to);
+    s = s.split(from.toLocaleUpperCase("vi-VN")).join(to.toLocaleUpperCase("vi-VN"));
+    const fT = from[0].toLocaleUpperCase("vi-VN") + from.slice(1);
+    const tT = to[0].toLocaleUpperCase("vi-VN") + to.slice(1);
+    s = s.split(fT).join(tT);
+    return s;
+  }
+
+  // =========================================================================
+  // NORMALIZER — to canonical form
+  // =========================================================================
+  function getBaseVowel(ch) {
+    if (!ch) return "";
+    const l = ch.toLocaleLowerCase("vi-VN");
+    for (const g of BASE_VOWEL_GROUPS) if (g.includes(l)) return g[0];
+    return l;
+  }
+  function splitCqnWord(word) {
+    const l = word.toLocaleLowerCase("vi-VN");
+    for (const [initial] of CVN_INITIALS) {
+      if (l.startsWith(initial)) return { initial, vowel: l.slice(initial.length) };
+    }
+    return { initial: "", vowel: l };
+  }
+  function toCanonical(word) {
+    let s = word.normalize("NFC");
+    // 1. Tone position: old → new
+    for (const [o, n] of TONE_POSITION_MAP) s = replaceCaseAware(s, o, n);
+    const lower = s.toLocaleLowerCase("vi-VN");
+    const { initial, vowel } = splitCqnWord(lower);
+    // 2. After qu: i → y
+    if (initial === "qu" && I_TO_Y[vowel[0]]) {
+      return applyCase(word, "qu" + I_TO_Y[vowel[0]] + vowel.slice(1));
+    }
+    // 3. No onset normalization
+    if (!initial) {
+      const base0 = getBaseVowel(vowel[0]);
+      // Spurious "ỳa" family → "ìa" family (not standard Vietnamese)
+      if (Y_TO_I[vowel[0]] && vowel[1] === "a") {
+        return applyCase(word, Y_TO_I[vowel[0]] + vowel.slice(1));
+      }
+      // Standalone i → y (single-letter form)
+      if (base0 === "i" && vowel.length === 1 && I_TO_Y[vowel[0]]) {
+        return applyCase(word, I_TO_Y[vowel[0]]);
+      }
+    }
+    return s;
+  }
+
+  // =========================================================================
+  // TRIE — longest-match initial parser
+  // =========================================================================
+  function buildTrie(pairs) {
+    const root = {};
+    for (const [k, v] of pairs) {
+      let n = root;
+      for (const ch of k) n = n[ch] || (n[ch] = {});
+      n.$ = v;
+    }
+    return root;
+  }
+  const CQN_TRIE = buildTrie(INITIAL_PAIRS);
+  const CODE_TRIE = buildTrie(Array.from(new Set(INITIAL_PAIRS.map(p => [p[1], p[1]]))));
+
+  function matchTrie(word, trie) {
+    let n = trie, best = null, len = 0;
+    for (let i = 0; i < word.length; i++) {
+      n = n[word[i]];
+      if (!n) break;
+      if (n.$) { best = n.$; len = i + 1; }
+    }
+    return best ? { value: best, length: len } : null;
+  }
+
+  // =========================================================================
+  // TABLE BUILDER — bijective
+  // =========================================================================
+  const TABLE = (function buildTable() {
+    const forward = new Map();
+    const reverse = new Map();
+    const conflicts = [];
+
+    const add = (cqn, code, source) => {
+      const canonical = toCanonical(cqn).toLocaleLowerCase("vi-VN");
+      if (forward.has(canonical)) {
+        const prev = forward.get(canonical);
+        if (prev !== code) conflicts.push({ type: "fwd", cqn, canonical, prev, code, source });
+        return;
+      }
+      if (reverse.has(code)) {
+        const prev = reverse.get(code);
+        if (prev !== canonical) conflicts.push({ type: "rev", cqn, code, prev, canonical, source });
+        return;
+      }
+      forward.set(canonical, code);
+      reverse.set(code, canonical);
+    };
+
+    for (const [cqn, code] of BASE_ROWS) add(cqn, code, "base");
+    for (const [cqn, code] of PATCH_54) add(cqn, SHORT_CODE_FIXES[code] || code, "p54");
+    for (const [cqn, code] of PATCH_56) add(cqn, SHORT_CODE_FIXES[code] || code, "p56");
+
+    return { forward, reverse, conflicts };
+  })();
+
+  // =========================================================================
+  // RESTORE INITIAL — CVN code → CQN initial
+  // =========================================================================
+  function restoreInitial(cvnInitial, cqnVowel) {
+    const base = getBaseVowel(cqnVowel[0]);
+    const isFront = "iêe".includes(base);
+    if (cvnInitial === "q") return "qu";
+    if (cvnInitial === "j") return "gi";
+    if (cvnInitial === "z") return "d";
+    if (cvnInitial === "d") return "đ";
+    if (cvnInitial === "f") return "ph";
+    if (cvnInitial === "k") return "kh";
+    if (cvnInitial === "w") return isFront ? "ngh" : "ng";
+    if (cvnInitial === "g") return isFront ? "gh" : "g";
+    if (cvnInitial === "c") return isFront ? "k" : "c";
+    return cvnInitial;
+  }
+
+  // =========================================================================
+  // ENCODE / DECODE
+  // =========================================================================
+  function encodeWord(word) {
+    const canonical = toCanonical(word).toLocaleLowerCase("vi-VN");
+    if (TABLE.forward.has(canonical)) {
+      return applyCase(word, TABLE.forward.get(canonical));
+    }
+    const split = splitCqnWord(canonical);
+    if (split.initial) {
+      const cvnInit = CQN_TO_CVN.get(split.initial) || split.initial;
+      if (TABLE.forward.has(split.vowel)) {
+        return applyCase(word, cvnInit + TABLE.forward.get(split.vowel));
+      }
+    }
+    return word;
+  }
+
+  function decodeWord(code) {
+    const l = code.toLocaleLowerCase("vi-VN");
+    if (TABLE.reverse.has(l)) return applyCase(code, TABLE.reverse.get(l));
+
+    const match = matchTrie(l, CODE_TRIE);
+    if (match) {
+      const rest = l.slice(match.length);
+      if (TABLE.reverse.has(rest)) {
+        const cqnVowel = TABLE.reverse.get(rest);
+        return applyCase(code, restoreInitial(match.value, cqnVowel) + cqnVowel);
+      }
+    }
+    return code;
+  }
+
+  // =========================================================================
+  // STRICT MODE — preserve Unicode variants
+  // =========================================================================
+  const VARIANT_MAP = Object.freeze({
+    "òa":"oà","óa":"oá","ỏa":"oả","õa":"oã","ọa":"oạ",
+    "ùy":"uỳ","úy":"uý","ủy":"uỷ","ũy":"uỹ","ụy":"uỵ",
+    "òe":"oè","óe":"oé","ỏe":"oẻ","õe":"oẽ","ọe":"oẹ",
+    "ỳa":"ìa","ỷa":"ỉa","ỹa":"ĩa","ýa":"ía","ỵa":"ịa"
+  });
+  const VARIANT_REVERSE = Object.fromEntries(
+    Object.entries(VARIANT_MAP).map(([v, c]) => [c, v])
+  );
+
+  function encodeStrict(word) {
+    const l = word.toLocaleLowerCase("vi-VN");
+    if (VARIANT_MAP[l]) return VARIANT_MARKER + encodeWord(VARIANT_MAP[l]);
+    return encodeWord(word);
+  }
+  function decodeStrict(code) {
+    if (code.startsWith(VARIANT_MARKER)) {
+      const inner = code.slice(VARIANT_MARKER.length);
+      const canonical = decodeWord(inner).toLocaleLowerCase("vi-VN");
+      return applyCase(code, VARIANT_REVERSE[canonical] || canonical);
+    }
+    return decodeWord(code);
+  }
+
+  // =========================================================================
+  // TOKENIZER + TEXT-LEVEL CONVERT
+  // =========================================================================
+  function tokenize(text) {
+    return String(text == null ? "" : text).normalize("NFC").match(/[\p{L}]+|[^\p{L}]+/gu) || [];
+  }
+  function convertText(input, mode, strict) {
+    const enc = strict ? encodeStrict : encodeWord;
+    const dec = strict ? decodeStrict : decodeWord;
+    const out = [];
+    for (const tok of tokenize(input)) {
+      if (!/^\p{L}+$/u.test(tok)) { out.push(tok); continue; }
+      out.push(mode === "encode" ? enc(tok) : dec(tok));
+    }
+    return out.join("");
+  }
+
+  // =========================================================================
+  // VERIFIER
+  // =========================================================================
+  function verifyBijection() {
+    const errors = [];
+    if (TABLE.conflicts.length) {
+      for (const c of TABLE.conflicts) errors.push("conflict: " + JSON.stringify(c));
+    }
+    const seen = new Map();
+    for (const [c, code] of TABLE.forward) {
+      if (seen.has(code)) errors.push("code reused: " + code);
+      seen.set(code, c);
+    }
+    for (const [code, c] of TABLE.reverse) {
+      if (TABLE.forward.get(c) !== code) errors.push("reverse mismatch: " + code);
+    }
+    for (const c of TABLE.forward.keys()) {
+      const e = encodeWord(c);
+      const d = decodeWord(e).toLocaleLowerCase("vi-VN");
+      if (d !== c) errors.push("roundtrip: " + c + " → " + e + " → " + d);
+    }
+    return { ok: errors.length === 0, size: TABLE.forward.size, errors: errors.slice(0, 50) };
+  }
+
+  // =========================================================================
+  // LEGACY-COMPATIBLE API (returns {cqn, cvn, cvss} shape)
+  // =========================================================================
+  function convert(input, mode) {
+    mode = mode || "cqn";
+    if (!["cqn","cvn","cvss"].includes(mode)) throw new Error("Invalid mode");
+    if (mode === "cqn") {
+      const c = API.encode(input);
+      return Object.freeze({ cqn: input, cvn: c, cvss: c });
+    }
+    const c = API.decode(input);
+    return Object.freeze({ cqn: c, cvn: input, cvss: input });
+  }
+
+  // =========================================================================
+  // AUDIT
+  // =========================================================================
+  function audit() {
+    return Object.freeze({
+      version: VERSION,
+      baseRows: BASE_ROWS.length,
+      patch54: PATCH_54.length,
+      patch56: PATCH_56.length,
+      tableSize: TABLE.forward.size,
+      conflicts: TABLE.conflicts.length,
+      shortCodeFixes: Object.keys(SHORT_CODE_FIXES).length,
+      silentReverseOverwrite: 0
+    });
+  }
+
+  // =========================================================================
+  // INIT
+  // =========================================================================
+  if (VERIFY_ON_INIT) {
+    const v = verifyBijection();
+    if (!v.ok) {
+      throw new Error("CVNSS bijection check failed: " + v.errors.slice(0, 5).join("; "));
+    }
+  }
+
+  // =========================================================================
+  // PUBLIC API
+  // =========================================================================
+  const API = {
+    initialPairs: INITIAL_PAIRS,
+    rows: [...BASE_ROWS, ...PATCH_54, ...PATCH_56],
+    splitCqnWord,
+    VERSION,
+    // Primary bijective API
+    encode: (t) => convertText(t, "encode", false),
+    decode: (t) => convertText(t, "decode", false),
+    encodeStrict: (t) => convertText(t, "encode", true),
+    decodeStrict: (t) => convertText(t, "decode", true),
+    encodeWord,
+    decodeWord,
+    toCanonical,
+    // Legacy-compatible
+    convert,
+    fromCqn: (i) => convert(i, "cqn"),
+    fromCvn: (i) => convert(i, "cvn"),
+    fromCvss: (i) => convert(i, "cvss"),
+    // Diagnostics
+    verifyBijection,
+    audit,
+    getTable: () => TABLE,
+    shortCodeFixes: SHORT_CODE_FIXES
+  };
+
+  // Export
+  if (typeof module === "object" && module.exports) {
+    module.exports = API;
+    module.exports.CVNSS = API;
+    module.exports.CVNSSConverter = API;
+  }
+  Object.freeze(API);
+  if (root) {
+    root.CVNSS = API;
+    root.CVNSSConverter = API; // legacy alias
+  }
+})(typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : this));
+
+;(()=>{const registry={},cache={};
+registry['./kernel']=(module,require)=>{
+'use strict'
+// Grammar: implication associates right. All other binary operators associate left.
+function parse(s) {
+  const tokens=s.match(/->|[a-zA-Z][a-zA-Z0-9_]*|[^\s]/gu)||[]
+  if(tokens.length>500) throw Error('Công thức quá dài')
+  let i=0
+  const prec={'⊃':1,'→':1,'->':1,'|':2,'∨':2,'&':3,'∧':3}
+  function read(min){
+    let t=tokens[i++], a
+    if(t==='('){a=read(1); if(tokens[i++]!==')') throw Error('Thiếu dấu )')}
+    else if(['!','¬','~'].includes(t)) a=['!',read(4)]
+    else if(t && /^[a-zA-Z]/.test(t)) a=t
+    else throw Error('Sai công thức tại token '+i)
+    while(Object.hasOwn(prec,tokens[i]) && prec[tokens[i]]>=min){
+      const k=prec[tokens[i++]]
+      a=[['','imp','or','and'][k],a,read(k===1?1:k+1)]
+    }
+    return a
+  }
+  const tree=read(1)
+  if(i!==tokens.length) throw Error('Dư token '+tokens[i])
+  return tree
+}
+function evaluate(a,v){
+  if(typeof a==='string'){
+    if(!Object.hasOwn(v,a)||typeof v[a]!=='boolean') throw Error('Thiếu giá trị '+a)
+    return v[a]
+  }
+  const [op,l,r]=a,x=evaluate(l,v)
+  if(op==='!')return !x
+  const y=evaluate(r,v)
+  return op==='imp'? !x||y : op==='or'?x||y:x&&y
+}
+function truth(formula){
+  const a=parse(formula), names=[...new Set(formula.match(/[a-zA-Z][a-zA-Z0-9_]*/g))].sort()
+  if(names.length>14)throw Error('Tối đa 14 biến')
+  let yes=0,model=null,counter=null
+  for(let i=0;i<2**names.length;i++){
+    const v=Object.fromEntries(names.map((x,j)=>[x,!!(i&(1<<j))]))
+    if(evaluate(a,v)){yes++;model??=v}else counter??=v
+  }
+  return {formula,result:!counter?'hằng đúng':!model?'hằng sai':'phụ thuộc',yes,total:2**names.length,model,counter}
+}
+const flip=x=>x.startsWith('!')?x.slice(1):'!'+x
+function cnf(a,neg=false){
+  if(typeof a==='string')return [[neg?flip(a):a]]
+  const [op,l,r]=a
+  if(op==='!')return cnf(l,!neg)
+  const left=cnf(l,op==='imp'?!neg:neg),right=cnf(r,neg)
+  if((op==='and')!==neg)return left.concat(right)
+  if(left.length*right.length>2048)throw Error('CNF quá lớn')
+  return left.flatMap(x=>right.map(y=>x.concat(y)))
+}
+// Resolution closure with provenance. A falsifying assignment proves non-entailment.
+function resolve(premises,goal){
+  const implication='('+premises.map(p=>'('+p+')').join('&')+') -> ('+goal+')'
+  const {counter}=truth(implication)
+  const nodes=[],seen=new Set()
+  function add(lits,from){
+    const clause=[...new Set(lits)].sort(),key=clause.join('|')
+    if(seen.has(key)||clause.some(x=>clause.includes(flip(x))))return
+    if(nodes.length>=1500)throw Error('Vượt giới hạn hợp giải')
+    seen.add(key);nodes.push({id:nodes.length+1,clause,from})
+  }
+  premises.forEach((p,i)=>cnf(parse(p)).forEach(c=>add(c,'P'+(i+1))))
+  cnf(parse(goal),true).forEach(c=>add(c,'¬G'))
+  const input=nodes.length
+  outer:for(let i=0;i<nodes.length;i++)for(let j=0;j<i;j++){
+    const a=nodes[i],b=nodes[j]
+    for(const x of a.clause)if(b.clause.includes(flip(x))){
+      add([...a.clause.filter(t=>t!==x),...b.clause.filter(t=>t!==flip(x))],[i+1,j+1,x])
+      if(!nodes.at(-1).clause.length)break outer
+    }
+  }
+  const valid=!nodes.at(-1)?.clause.length && nodes.length>0
+  if(valid===!!counter)throw Error('Hợp giải khác bảng chân lý')
+  const keep=new Set()
+  function visit(id){
+    if(keep.has(id))return
+    keep.add(id);const f=nodes[id-1].from
+    if(Array.isArray(f)){visit(f[0]);visit(f[1])}
+  }
+  if(valid)visit(nodes.length)
+  return {premises,goal,valid,counter,inconsistent:!truth(premises.map(x=>'('+x+')').join('&')).model,
+    closureSize:nodes.length,proof:nodes.filter(n=>n.id<=input||keep.has(n.id))}
+}
+// A model is a subset of the eight Boolean regions of S,M,P.
+// Repeated individuals in one region do not change any categorical statement.
+function holds(expr,world){
+  if(!/^[SMP][aeio][SMP]$/.test(expr))throw Error('Dùng dạng SaP, MeS, ...')
+  const [s,t,p]=expr,mask={S:1,M:2,P:4}
+  const xs=world.filter(w=>w&mask[s])
+  const yes=w=>!!(w&mask[p])
+  return {a:xs.every(yes),e:!xs.some(yes),i:xs.some(yes),o:!xs.every(yes)}[t]
+}
+function syllogism(a,b,c,exist=true){
+  const terms=[...new Set((a+b+c).match(/[SMP]/g))]
+  let count=0
+  for(let n=1;n<256;n++){
+    const w=Array.from({length:8},(_,i)=>i).filter(i=>n&(1<<i))
+    if(exist&&!terms.every(t=>holds(t+'i'+t,w)))continue
+    if(holds(a,w)&&holds(b,w)){
+      count++
+      if(!holds(c,w))return {valid:false,counter:w.map(i=>[...'SMP'].filter((_,j)=>i&(1<<j)).join('')||'∅')}
+    }
+  }
+  return {valid:true,inconsistent:count===0}
+}
+function restore(given,goal,exist=true){
+  const term=given.includes('S')?'P':'S',answers=[]
+  for(const t of 'aeio')for(const h of [term+t+'M','M'+t+term]){
+    const r=syllogism(given,h,goal,exist)
+    if(r.valid&&!r.inconsistent)answers.push(h)
+  }
+  return answers
+}
+module.exports={parse,evaluate,truth,resolve,syllogism,restore}
+
+}
+registry['./formulas']=(module,require)=>{
+'use strict'
+const {truth,parse,evaluate,resolve}=require('./kernel')
+const forms={
+5:['p->(q->(r|q))','(p&q)->(!r&!q)','(p|s)|(q->!r)','!((!q&!s)|(p|r))','(((p->q)&(!p->!r))|(!q&!r))->s','((p->q)&(!p->r)&(q|r))->(s|r|q)'],
+6:['(!p->!q)->(q->p)','(p->q)->(!(q&r)->!(r&p))','(p&((p&!q)->r)&((p&!q)->!r))->q','(p|(q&r))->((p|q)&(p|r))','(p&(q|r))->((p|q)&(p|r))','(p->q)->(!p&(!q|r))','(q&r)->((q|s)&(!r|s))','(p|(q&r))->!((p|q)&(p&!r))'],
+7:['((p&q)->(r|s))->((!r&!s)->(!p|!q))','((p|q)->(r&s))->((!r|!s)->(!p&!q))','((p&q)->(r|s))->((!r|!s)->(!p&!q))','((p|q)->(r&s))->((!r&!s)->(!p|!q))','((p|q)->(r&s))->((!r|!s)->(!p&!q))','((p&q)->(r|s))->((!r&!s)->(!p|!q))'],
+14:['((!p->!q)&p)->!p','((p->!q)|(!p->!q))->!q']}
+const sequents={
+13:[
+[['g->(c|l)','g&!l'],'c','g giá tăng, c thiếu cung, l lạm phát'],
+[['(p&q)->k','!k'],'!p|!q','p lập trình, q toán quy hoạch, k giải quyết được'],
+[['g->w','g|d','d->!l','l'],'w','g giá cao, w lương cao, d điều tiết, l lạm phát'],
+[['(t&n)->(v|h)','t&!n'],'!v&!h','t tốt nghiệp, n giỏi ngoại ngữ, v vào viện, h học tiếp. Lỗi phủ định tiền kiện.']],
+24:[
+[['p|q|s','!p|r','!q|r','!s|r'],'r'],
+[['p|r','q|r','!p|r'],'r'],
+[['p|!q|!r','s|q','!s|r','q|p'],'s'],
+[['p&q','p|r|s','p->(q|r)','!q|!s'],'s','Bỏ dấu ngoặc đóng dư sau s trong đề.'],
+[['(p|q|!r)->u','s|r|q','!p|u','q->u','!r->q','s->u','!u'],'u']],
+25:[
+[['(p|q|!r)->u','s|r','!p|u','q->u','s->u','!u'],'r->u'],
+[['p|q|!r','s|r','!p->(r|s)','!q|s|u','p|!r'],'u&s'],
+[['(p&q)->r','!r','s|r','!p|s','!q|s|u','p|!q'],'u|!q'],
+[['(p|q|!r)->u','s|r','!p|u','q->u','s->u','r|!u'],'r->u'],
+[['p->r','q->r','s|w','q|p','!r|w','q|s|r'],'!r&s']],
+26:[
+[['p|q|!s','!p|r','!q|r','!s|r','!p|s|r'],'r'],
+[['p->r','!q|!s|r','!p->r'],'s|r'],
+[['p|(!q->!r)','(s|q)&u','!s|r','q|p'],'p->s'],
+[['p&q','p|(r&s)','p->(q|r)','!q|!s'],'s->(r->p)'],
+[['(p|q|!r)&u','s|r|q','!p|u','q|u|!q','!r->q','s->u','!u'],'r->u','Tiền đề đầu kéo theo u, trái với ¬u. Theo logic cổ điển, mọi kết luận đều suy ra được.']]}
+function compute(n){
+  if(sequents[n])return sequents[n].map(([p,g,note])=>({...resolve(p,g),note}))
+  if(n===5){
+    const values={p:true,q:true,r:false,s:false,u:false}
+    return forms[n].map(formula=>({formula,values,value:evaluate(parse(formula),values)}))
+  }
+  return forms[n].map(truth)
+}
+module.exports={compute,forms,sequents}
+
+}
+registry['./analysis']=(module,require)=>{
+'use strict'
+const {syllogism,restore}=require('./kernel')
+const semantic=[
+['Bình là hằng cá thể. Nhà báo là vị từ một ngôi.','Bao(binh)'],
+['Mai là hằng, nhà báo là vị từ, không là phủ định.','¬Bao(mai)'],
+['Mai là hằng, bà ngoại là hàm một ngôi, nhà giáo là vị từ.','Giao(baNgoai(mai))'],
+['Một số là lượng từ tồn tại, người giới hạn miền, sầu riêng là hằng loại, rất thích là quan hệ.','∃x(Nguoi(x) ∧ RatThich(x,sauRieng))'],
+['Có là lượng từ tồn tại, mình đồng tham chiếu với x. Phủ định tác động lên mong muốn.','∃x(Nguoi(x) ∧ ¬MuonNoiVe(x,x))'],
+['Miền là các loài. Một số là lượng từ tồn tại, gặm nhấm và có ích là hai thuộc tính.','∃x(GamNham(x) ∧ Ich(x))'],
+['Có và mọi là hai lượng từ khác phạm vi. Người được yêu là x cố định, người yêu là y.','∃x(Nguoi(x) ∧ ∀y(Nguoi(y) → Yeu(y,x)))'],
+['Mai, Hằng là hằng. Cũng thế lặp vị từ sinh viên báo chí. Và là hội.','SVBC(mai) ∧ SVBC(hang)'],
+['Mẹ là hàm, bác sĩ là vị từ, nhưng là hội, ở bệnh viện có lượng từ tồn tại ngầm.','BacSi(me(mai)) ∧ ¬∃y(BenhVien(y) ∧ LamTai(me(mai),y))'],
+['Nếu…thì là kéo theo. Bắn là quan hệ tác nhân, đích, phương tiện. Quá khứ và tương lai được nhân hóa.','Ban(anh,quaKhu,sungLuc) → Ban(tuongLai,anh,daiBac)'],
+['Người ta dùng phổ quát. Phải là tình thái nghĩa vụ, được gộp vào quan hệ ba ngôi để biểu diễn gần đúng trong logic vị từ.','∀x(Nguoi(x) → (PhaiDeChung(x,ngua,truoc) ∧ PhaiDeChung(x,cho,sau) ∧ PhaiDeChung(x,nguoi,tuPhia)))']]
+function transform([type,s,p,unique]){
+  const a='Mọi '+s+' đều là '+p,e='Không '+s+' nào là '+p,i='Một số '+s+' là '+p
+  const ob={A:'Không '+s+' nào thuộc phần bù của nhóm '+p,E:'Mọi '+s+' đều thuộc phần bù của nhóm '+p,I:'Một số '+s+' không thuộc phần bù của nhóm '+p}
+  const rev=unique?'Mọi '+p+' đều là '+s:type==='E'?'Không '+p+' nào là '+s:'Một số '+p+' là '+s
+  return {type,standard:{A:a,E:e,I:i}[type],obversion:ob[type],conversion:rev,
+    note:unique?'Coi hai tên gọi cùng chỉ một đối tượng duy nhất.':type==='A'?'Đảo hạn chế với giả thiết chủ từ có phần tử.':undefined}
+}
+const judgments=[
+['A','nhà khoa học đoạt Nobel','nhà khoa học lớn'],
+['I','nhà khoa học','người chơi nhạc rất giỏi'],
+['E','người Việt Nam','người thích chiến tranh'],
+['A','con cá','động vật sống dưới nước'],
+['A','đối tượng đồng nhất với Sao Mộc','hành tinh lớn nhất hệ Mặt Trời',true],
+['A','nhà khoa học đoạt Nobel','nhà khoa học lớn'],
+['A','người','người có nghĩa vụ sống và làm việc theo pháp luật']]
+const cases=[
+['PaM','SeM','SeP','P thú, M nuôi con bằng sữa, S đà điểu. Loại trừ theo thuộc tính cần.'],
+['PaM','SeM','SeP','P nước mưa, M mặn, S mẫu nước. Hợp lệ về hình thức dù đại tiền đề sai thực tế.'],
+['MeP','MaS','SoP','M rắn, S động vật, P có chân. Cần có rắn để lấy nhân chứng.'],
+[null,'Không có trung từ chung. “Sinh viên này” chỉ một cá nhân, chưa có dữ kiện người đó là Nam.'],
+['MaP','SaM','SaP','M người, P biết làm thuốc, S Hải Thượng Lãn Ông. Đúng nếu từng người có thuộc tính P. Cách đọc tập thể về loài người không cho phép phân phối cho cá nhân.'],
+['PaM','SaM','SaP','P đổi mới, M phát triển nhanh, S nước ta. Trung từ không chu diên, khẳng định hậu kiện.'],
+['PiM','SeM','SeP','P chim, M biết bay, S đà điểu. Một số chim biết bay vẫn cho phép chim không bay. P bị mở rộng ở kết luận.']]
+function check([a,b,c,note]){
+  if(!a)return {categorical:false,note:b}
+  return {premises:[a,b],goal:c,...syllogism(a,b,c),modern:syllogism(a,b,c,false).valid,note}
+}
+const tasks={
+1:()=>semantic.map(x=>x[0]),2:()=>semantic.map(x=>x[1]),
+3:()=>['Định nghĩa vòng quanh. Đường thẳng cần mặt phẳng, còn mặt phẳng lại cần đường thẳng. Hai đường thẳng chỉ cho một điểm khi cắt nhau, hai mặt phẳng chỉ cho một giao tuyến khi phân biệt và cắt nhau. Nên chọn các khái niệm nguyên thủy và nêu tiên đề quan hệ.'],
+4:()=>judgments.map(transform),
+8:()=>['A đúng kéo theo I đúng nếu có người. E và O sai. Ví dụ tồn tại người có quyền mưu cầu hạnh phúc.','O đúng làm A sai. Không thể khẳng định mọi sinh viên học logic. I và E chưa xác định vì vẫn có thể không ai học.','Không thể dùng cạnh bên để chọn đích danh một người. Cần thêm tiền đề Hồ Chí Minh là người Việt Nam, sau đó đặc biệt hóa và áp dụng modus ponens.'],
+9:()=>cases.map(check),
+10:()=>[check(['MeP','MiS','SeP','EIE hình III sai. S không chu diên trong MiS nhưng chu diên trong SeP.']),check(['MeP','SiM','SoP','EIO hình I hợp lệ. Nhân chứng thuộc S và M nằm ngoài P.']),'AAA hình III. MaP có M+, P−. MaS có M+, S−. SaP đòi S+ nên không hợp lệ. Có thể kết luận SiP nếu có M.'],
+11:()=>['Không hợp lệ. Thống trị là quan hệ hai ngôi, chưa cho tính bắc cầu. Phản mô hình có đúng hai cặp (đàn bà, đàn ông) và (đàn ông, thế giới), thiếu cặp (đàn bà, thế giới).'],
+12:()=>['MaP SoP','MiP SoP','PeM SeP','SiM SiP','MiP SaP','SoM SoP','SaM SeP','SiM SeP'].map(pair=>{
+  const [given,goal]=pair.split(' ')
+  return {given,goal,missing:restore(given,goal),modern:restore(given,goal,false)}
+}),
+27:()=>['Phương pháp dị biệt (khác biệt) của Mill. So sánh nhóm dùng thuốc với nhóm đối chứng dùng giả dược. Chênh lệch quan sát là 68 điểm phần trăm. Suy luận quy nạp phụ thuộc việc kiểm soát các khác biệt khác giữa hai nhóm.'],
+28:()=>['Phép tương tự nhắc rằng chưa cảm nhận không đồng nghĩa không có nguy cơ. Tuy nhiên cảm giác lạnh và khả năng nhìn thấy đá có cơ chế khác nhau nên phép so sánh chưa đủ chứng minh phải mặc áo. Lời đe dọa cuối là viện đến sức mạnh nếu được dùng thay lý lẽ.']}
+module.exports=tasks
+
+}
+registry['./puzzles']=(module,require)=>{
+'use strict'
+function perm(a){
+  return a.length?a.flatMap(x=>perm(a.filter(y=>y!==x)).map(p=>[x,...p])):[[]]
+}
+const zip=(names,values)=>Object.fromEntries(names.map((n,i)=>[n,values[i]]))
+function ranks(){
+  const solutions=perm([1,2,3,4]).filter(([n,b,m,h])=>n<4&&[2,3].includes(m)&&b<m&&[1,4].includes(h))
+  return {tested:24,solutions:solutions.map(p=>zip(['Nam','Bình','Mai','Hạnh'],p.map(x=>x===4?'không giải':x)))}
+}
+function odd(){
+  const colors=['xanh','đỏ','tím','vàng','đen','trắng'],solutions=[]
+  for(let i=0;i<6;i++)for(const d of [-1,1]){
+    const [x,r,t,v,b,w]=colors.map((_,k)=>i===k?d:0)
+    if(x+r<t+v&&x+t<b+w)solutions.push({color:colors[i],direction:d<0?'nhẹ':'nặng'})
+  }
+  return {tested:12,solutions}
+}
+function weigh(){
+  // Twelve distinct directions up to sign, plus the origin for the unweighed ball.
+  const dirs=[]
+  for(const a of [-1,0,1])for(const b of [-1,0,1])for(const c of [-1,0,1]){
+    const d=[a,b,c]
+    if(d.find(x=>x)!==1||d.every(x=>x===1))continue
+    dirs.push(d)
+  }
+  for(let mask=0;mask<4096;mask++){
+    const cols=dirs.map((d,i)=>d.map(x=>mask&(1<<i)?-x:x))
+    cols.push([0,0,0])
+    const rows=[0,1,2].map(j=>cols.map(d=>d[j]))
+    if(rows.some(r=>r.reduce((s,x)=>s+x,0)))continue
+    const ids=(r,n)=>r.flatMap((x,i)=>x===n?[i+1]:[])
+    const rounds=rows.map(r=>({left:ids(r,1),right:ids(r,-1)}))
+    const decode={}
+    cols.forEach((d,i)=>{for(const s of [1,-1]){
+      const k=d.map(x=>x*s).join(',')
+      if(decode[k]&&decode[k]!==i+1)throw Error('Trùng mã cân')
+      decode[k]=i+1
+    }})
+    return {rounds,decode,note:'+1 nếu trái nặng hơn, −1 nếu phải nặng hơn, 0 nếu cân bằng. Tra ba kết quả theo thứ tự. 0,0,0 xác định viên 13 nhưng không xác định nặng hay nhẹ.'}
+  }
+  throw Error('Không tìm thấy lịch cân')
+}
+function towns(){
+  const places=['Bắc Ninh','Hà Tây','Cần Thơ','Nghệ An','Tiền Giang']
+  const solutions=perm([0,1,2,3,4]).filter(([a,b,c,d,e])=>
+    (a===0||d===3)&&(b===0||c===4)&&(c===0||d===1)&&(d===3||e===2))
+  return {tested:120,solutions:solutions.map(p=>zip(['Anh','Bình','Cúc','Doan','An'],p.map(i=>places[i])))}
+}
+function candies(){
+  const solutions=[]
+  for(let m=0;m<=10;m++){
+    const h=10-m
+    if((m<7)!==(m>4)&&(h<7)!==(h<m))solutions.push({Mai:m,Hằng:h})
+  }
+  return {tested:11,solutions}
+}
+const colors={x:'xanh',d:'đỏ',t:'tím',v:'vàng',n:'nâu',c:'cam'}
+function score(a,b){
+  let exact=0,shared=0
+  for(let i=0;i<a.length;i++)if(a[i]===b[i])exact++
+  for(const x of Object.keys(colors))shared+=Math.min(a.split(x).length-1,b.split(x).length-1)
+  return 'X'.repeat(exact)+'Y'.repeat(shared-exact)
+}
+function master(clues){
+  for(const [guess,response] of clues)if(!/^[xdtvnc]{4}$/.test(guess)||!/^X*Y*$/.test(response)||response.length>4)throw Error('Sai dữ kiện màu')
+  let choices=['']
+  for(let i=0;i<4;i++)choices=choices.flatMap(s=>Object.keys(colors).map(x=>s+x))
+  const remaining=[]
+  for(const [g,r] of clues){
+    choices=choices.filter(a=>score(a,g)===r)
+    remaining.push(choices.length)
+  }
+  return {tested:1296,clues,remaining,solutions:choices.map(a=>[...a].map(x=>colors[x]))}
+}
+const puzzles={15:ranks,16:odd,17:weigh,18:towns,19:candies,
+20:()=>master([['xdtv','YY'],['dxnc','YYYY'],['ncxd','YYYY']]),
+21:()=>master([['xdtv','Y'],['dvcn','XY'],['ncdx','XY'],['vxnd','Y'],['dncd','XX']]),
+22:()=>master([['dtxn','Y'],['xvdc','YYY'],['vnct','XY'],['cxvd','XYY'],['cdvn','XY']]),
+23:()=>master([['xdtv','XY'],['vtdn','XX'],['ncdv','Y'],['dtnx','XX']])}
+module.exports={puzzles,master,score}
+
+}
+registry['./review']=(module,require)=>{
+'use strict'
+module.exports=[
+'Nhận thức trừu tượng tách cái bản chất, khái quát nhiều trường hợp và phản ánh gián tiếp qua khái niệm, phán đoán, suy luận. Nó dựa vào kinh nghiệm cảm tính và ngôn ngữ.',
+'Logic học nghiên cứu hình thức, quy luật và phương pháp suy luận đúng. Tính hợp lệ xét quan hệ giữa tiền đề và kết luận.',
+'Hình thức là cấu trúc giữ lại khi thay nội dung cụ thể bằng biến. Quy luật là quan hệ tất yếu giữa các thành phần, ví dụ từ p và p→q suy ra q.',
+'Dùng để kiểm tra chứng minh toán, phát hiện mâu thuẫn trong yêu cầu phần mềm, đánh giá lập luận pháp lý và xây dựng máy suy diễn.',
+'Đồng nhất giữ nghĩa nhất quán. Phi mâu thuẫn cấm cùng khẳng định và phủ định một điều cùng phương diện. Bài trung cho p∨¬p trong logic cổ điển. Lý do đầy đủ đòi căn cứ. Các quy tắc nền này bảo đảm tính xác định, nhất quán, dứt khoát và có căn cứ.',
+'Khái niệm phản ánh dấu hiệu chung, bản chất. Nội hàm là hệ dấu hiệu, ngoại diên là các đối tượng thỏa chúng. Thêm điều kiện thường làm hẹp ngoại diên.',
+'Đồng nhất khi ngoại diên bằng nhau. Phụ thuộc khi một lớp nằm trong lớp kia. Tương phản khi hai cực loại nhau nhưng chưa phủ hết miền. Mâu thuẫn khi hai lớp là phần bù của nhau.',
+'Đơn nhất chỉ một đối tượng, chung chỉ nhiều đối tượng. Tập hợp xét cả nhóm như một chỉnh thể, phân liệt áp dụng dấu hiệu cho từng thành viên. Đội vô địch không có nghĩa từng người vô địch cá nhân.',
+'Định nghĩa làm rõ nghĩa tên gọi hoặc bản chất đối tượng. Có định nghĩa duy danh, thực, tường minh hoặc qua ngữ cảnh. Có thể nêu loại gần và khác biệt loài hoặc cách tạo. Phải tương xứng, rõ nghĩa, tránh vòng quanh và phủ định không cần thiết.',
+'Phân chia tách ngoại diên theo một tiêu chí tại mỗi cấp. Các phần phải loại nhau, phủ đủ toàn bộ, liên tục về cấp và giữ nguyên cơ sở chia.',
+'Phân loại là phân chia có hệ thống thành các lớp. Ví dụ chia số nguyên thành chẵn và lẻ, chia tam giác theo góc thành nhọn, vuông và tù.',
+'Phán đoán là nội dung có thể đúng hoặc sai. Câu là cách biểu đạt. Nhiều câu có thể cùng diễn đạt một phán đoán, câu mệnh lệnh thường không có giá trị chân lý.',
+'Phán đoán thuộc tính đơn gán hoặc loại thuộc tính P đối với chủ từ S. Cấu trúc có lượng từ, S, hệ từ và P. Xét chất có khẳng định và phủ định, xét lượng có toàn thể, bộ phận và đơn nhất.',
+'A mọi S là P phân phối S. E không S nào là P phân phối cả hai. I một số S là P không phân phối bên nào. O một số S không là P phân phối P. Phân phối còn gọi là chu diên.',
+'Hình vuông truyền thống nối A–O, E–I bằng quan hệ mâu thuẫn, A–E tương phản, I–O dưới tương phản, A→I và E→O phụ thuộc khi S khác rỗng.',
+'Phủ định đảo chân trị. Hội cần cả hai đúng, tuyển bao hàm cần ít nhất một đúng. Kéo theo chỉ sai với tiền kiện đúng và hậu kiện sai. Tương đương đúng khi cùng chân trị. Với p đúng q sai thì p∧q sai còn p∨q đúng.',
+'Bảng chân lý liệt kê 2^n phép gán cho n biến. Lập cột biến, tính các công thức con từ trong ra ngoài rồi đọc cột kết quả.',
+'Hằng đúng khi mọi hàng đúng, như p∨¬p. Hằng sai khi mọi hàng sai, như p∧¬p. Nếu có cả hai loại hàng thì công thức phụ thuộc phép gán.',
+'Đảo đổi chỗ S và P. E và I đảo nguyên lượng. A đảo thành I nếu có S. O không đảo hợp lệ nói chung. Ví dụ mọi mèo là thú cho một số thú là mèo nếu có mèo.',
+'Đổi chất đảo khẳng định và phủ định đồng thời lấy phần bù vị từ. SaP thành Se¬P, SeP thành Sa¬P, SiP thành So¬P, SoP thành Si¬P. Ví dụ không mèo nào là cá nghĩa là mọi mèo thuộc lớp không phải cá.',
+'Đối lập vị từ bằng đổi chất rồi đảo. A cho ¬P e S, E cho ¬P i S nếu có S, I không áp dụng chung, O cho ¬P i S. Ví dụ mọi mèo là thú nên không cá thể ngoài lớp thú nào là mèo.',
+'Dựa vào quan hệ chân trị trên hình vuông để suy điều bắt buộc. Nếu O đúng thì A sai, còn I chưa xác định. Nếu A đúng và S có phần tử thì I đúng, E và O sai.',
+'Tam đoạn luận đơn có hai tiền đề, kết luận S–P, trung từ M. Bốn hình lần lượt MP/SM, PM/SM, MP/MS, PM/MS. Cái khẳng định hay phủ định toàn lớp áp dụng cho từng phần tử. Cần đúng ba thuật ngữ, M chu diên ít nhất một lần, không mở rộng hạn từ, không hai tiền đề phủ định hoặc hai bộ phận. Một phủ định cho kết luận phủ định, một bộ phận cho kết luận bộ phận. Ví dụ MaP, SaM ⇒ SaP.',
+'Tam đoạn luận tỉnh lược bỏ tiền đề hoặc kết luận. Xác định S,P từ kết luận, tìm M, thử hướng ghép và dạng A/E/I/O, bác bằng phản mô hình. Ví dụ SaM ⇒ SaP cần MaP. MaP ⇒ SaP có thể thêm SaM. MaP, SaM ngầm kết luận SaP.',
+'Tam đoạn phức ghép nhiều bước khi kết luận trước là tiền đề sau. Đúng khi từng mắt xích hợp lệ và thuật ngữ giữ nghĩa. Dạng rút gọn ẩn kết luận trung gian. Ví dụ A⊆B⊆C⊆D cho A⊆D.',
+'Khẳng định tiền kiện dùng p→q và p để suy q. Phủ định hậu kiện dùng p→q và ¬q suy ¬p. Chuỗi p→q, q→r cho p→r. Có thể xét trường hợp p∨q với cả hai kéo theo r. Tránh suy ngược q⇒p.',
+'Từ p∨q và ¬p suy q. Chỉ với tuyển loại trừ mới suy ¬q từ p. Ví dụ số nguyên chẵn hoặc lẻ, biết chẵn thì loại lẻ. Phân trường hợp phải phủ đủ lựa chọn.',
+'Quy nạp đi từ các quan sát tới nhận định chung. Tiền đề nêu mẫu và thuộc tính, kết luận mở rộng ra lớp. Quy nạp hoàn toàn xét đủ miền hữu hạn, không hoàn toàn gồm quy nạp phổ thông và khoa học, thường chỉ cho xác suất.',
+'Quy nạp giúp phát hiện mẫu, lập giả thuyết và dự báo. Quan sát nhiều kim loại giãn nở khi nóng gợi giả thuyết cần kiểm nghiệm thêm.',
+'Tăng cỡ mẫu, chọn mẫu đại diện, phân tầng, chủ động tìm ngoại lệ, kiểm soát nhiễu và lặp lại độc lập. Mẫu lớn thiên lệch vẫn có thể gây sai.',
+'Các phương pháp Mill gồm tương đồng, dị biệt, phối hợp hai phương pháp, biến đổi đồng thời và phần dư. So sánh yếu tố chung, yếu tố thay đổi hoặc phần chưa được giải thích để đề xuất nguyên nhân.',
+'Tương tự chuyển một thuộc tính từ nguồn sang đích dựa trên điểm chung liên quan. Hai hệ cùng cấu trúc và nguồn có thêm tính chất Q thì dự đoán đích có Q. Có tương tự thuộc tính và quan hệ, chặt chẽ hoặc lỏng.',
+'Tương tự gợi mô hình và giả thuyết. Ví dụ dùng dòng nước để giải thích dòng điện hoặc mô hình cầu thu nhỏ để khảo sát tải. Kết luận phải kiểm chứng trong miền đích.',
+'Ưu tiên điểm giống có quan hệ nhân quả với tính chất cần chuyển. Kiểm tra khác biệt quan trọng, điều kiện biên, ví dụ phản đối và thử nghiệm độc lập.',
+'Mô hình hóa dựa trên tương tự về cấu trúc hoặc quan hệ. Ví dụ thí nghiệm khí động trên mô hình máy bay cần bảo đảm các điều kiện đồng dạng thích hợp trước khi ngoại suy.',
+'Chứng minh dùng luận cứ và phép suy luận để xác lập luận đề. Luận đề phải xác định, giữ nguyên nghĩa. Luận cứ đúng, độc lập với kết luận, đủ sức nâng đỡ nó. Có chứng minh trực tiếp hoặc gián tiếp như phản chứng.',
+'Bác bỏ có thể chỉ ra phản ví dụ cho mệnh đề phổ quát, chứng minh phủ định, chỉ ra luận cứ sai hoặc bước suy luận sai. Phản ví dụ dứt khoát nhưng phải đúng miền. Bác luận cứ hay cách suy chỉ làm hỏng chứng minh, chưa đủ bác kết luận.',
+'Ngụy biện tạo cảm giác thuyết phục bằng lập luận sai. Công kích người nói thay vì xét chứng cứ, ép chọn giữa hai phương án khi còn cách khác, hoặc đe dọa để buộc chấp nhận. Tách tiền đề và kết luận, kiểm tra nghĩa từ, tìm phản ví dụ và hỏi chứng cứ.'
+]
+
+}
+registry['./book']=(module,require)=>{
+'use strict'
+const {compute}=require('./formulas')
+const {puzzles,master}=require('./puzzles')
+const analysis=require('./analysis')
+const review=require('./review')
+const k=require('./kernel')
+const titles=['Phạm trù ngữ nghĩa','Dịch sang logic vị từ','Vòng định nghĩa','Đổi chất và đảo','Tính chân trị','Phân loại công thức','Phân loại công thức','Hình vuông logic','Kiểm tra suy luận','Hình và chu diên','Quan hệ bắc cầu','Khôi phục tiền đề','Diễn dịch','Kiểm tra công thức suy luận','Xếp giải','Viên khác khối lượng','13 viên và 3 lần cân','Ghép quê quán','Chia kẹo','Đoán màu','Đoán màu','Đoán màu','Tính nhất quán của gợi ý','Hợp giải','Hợp giải','Hợp giải','Quy nạp nhân quả','Phân tích lập luận']
+function exercise(n){
+  if(!Number.isInteger(n)||n<1||n>28)throw Error('Chọn bài 1–28')
+  const rows=analysis[n]?analysis[n]():puzzles[n]?[puzzles[n]()]:compute(n)
+  const method=[4,9,10,12,13].includes(n)?'mô hình và diễn giải':analysis[n]?'biên soạn':'tính toán'
+  const labels=n===12?'abcdefgk':'abcdefghijk'
+  return {n,title:titles[n-1],method,parts:rows.map((answer,i)=>({part:rows.length===1?'main':labels[i],answer}))}
+}
+const all=()=>titles.map((_,i)=>exercise(i+1))
+function get(id){
+  if(id==='all')return all()
+  const m=/^(\d+)([a-k]?)$/.exec(id)
+  if(!m)throw Error('Ví dụ: book 12k')
+  const item=exercise(Number(m[1]))
+  if(m[2])item.parts=item.parts.filter(r=>r.part===m[2])
+  if(!item.parts.length)throw Error('Không có tiểu mục này')
+  return item
+}
+function command(cmd,args){
+  const [x,...rest]=args
+  switch(cmd){
+    case 'book':return get(x||'all')
+    case 'review':
+      if(!x||x==='all')return review.map((answer,i)=>({n:i+1,answer}))
+      if(!/^\d+$/.test(x)||!review[Number(x)-1])throw Error('Chọn câu 1–38')
+      return review[Number(x)-1]
+    case 'truth':return k.truth(args.join(' '))
+    case 'resolve':
+      if(!rest.length)throw Error('resolve KẾT_LUẬN TIỀN_ĐỀ ...')
+      return k.resolve(rest,x)
+    case 'syllogism':return k.syllogism(x,rest[0],rest[1],!args.includes('--modern'))
+    case 'restore':return k.restore(x,rest[0],!args.includes('--modern'))
+    case 'colors':return master(args.map(s=>s.split(':')))
+    default:throw Error('Lệnh không hỗ trợ')
+  }
+}
+module.exports={exercise,all,get,review,command}
+
+}
+registry['./render']=(module,require)=>{
+'use strict'
+const book=require('./book')
+const bit=x=>x?'Đ':'S'
+const env=v=>Object.entries(v).map(([k,x])=>k+'='+bit(x)).join(', ')
+const code=x=>'\x60'+x+'\x60'
+function describe(a,n){
+  if(typeof a==='string')return a
+  if(a.formula){
+    if(n===5)return code(a.formula)+' → **'+bit(a.value)+'**'
+    return code(a.formula)+' — **'+(n===14?'suy luận không hợp lệ, ':'')+a.result+'** ('+a.yes+'/'+a.total+' hàng đúng).'+
+      (a.counter?' Hàng sai '+env(a.counter)+'.':'')+(a.model?' Hàng đúng '+env(a.model)+'.':'')
+  }
+  if(a.type)return '**'+a.type+'**. '+a.standard+'. Đổi chất → '+a.obversion+'. Đảo → '+a.conversion+'. '+(a.note||'')
+  if(a.given)return code(a.given+' + ? ⇒ '+a.goal)+' → '+(a.missing.join(' hoặc ')||'không có tiền đề hợp lệ trong 8 khả năng')+'.'
+  if(a.rounds)return a.rounds.map((r,i)=>'Lần '+(i+1)+' cân '+r.left.join(', ')+' với '+r.right.join(', ')+'.').join(' ')+' '+a.note+' Mỗi mã dưới đây và mã đổi toàn bộ dấu đều chỉ cùng một viên.\n\n'+Object.entries(a.decode).filter(([k],i)=>i%2===0).map(([k,v])=>code(k)+' → '+v).join(' · ')
+  if(a.solutions){
+    const answers=a.solutions.map(s=>Array.isArray(s)?s.join(' → '):Object.entries(s).map(([k,v])=>k+' = '+v).join(', '))
+    return 'Đã xét '+a.tested+' trường hợp. '+(a.remaining?'Số ứng viên sau từng gợi ý là '+a.remaining.join(' → ')+'. ':'')+
+      (answers.length?'**'+answers.length+' nghiệm.**\n\n'+answers.map(s=>'- '+s).join('\n'):'**Vô nghiệm.**')
+  }
+  if(!a.premises)return a.note
+  let s=code(a.premises.join(', ')+' ⊢ '+a.goal)+' — **'+(a.valid?'hợp lệ':'không hợp lệ')+'**. '+(a.note||'')
+  if(a.inconsistent)s+=' Tập tiền đề mâu thuẫn.'
+  if(a.counter)s+=' Phản mô hình '+(Array.isArray(a.counter)?a.counter.join(', '):env(a.counter))+'.'
+  if(a.modern===false&&a.valid)s+=' Không còn hợp lệ nếu cho phép lớp rỗng.'
+  if(a.proof){
+    const line=r=>r.id+'. '+(r.clause.join(' ∨ ')||'□')+'  ←  '+(Array.isArray(r.from)?r.from.slice(0,2).join(' + ')+' trên '+r.from[2]:r.from)
+    if(a.valid)s+='\n\n~~~text\n'+a.proof.map(line).join('\n')+'\n~~~'
+    else s+=' Bão hòa '+a.closureSize+' mệnh đề phân biệt mà không sinh mệnh đề rỗng.'
+  }
+  return s
+}
+function render(){
+  const out=['# Synlog · Lời giải tham khảo','Theo phần Câu hỏi và bài tập, trang in 171–179, Phạm Đình Nghiệm, *Logic học*, NXB ĐHQG TP.HCM. Hai bản lặp trong PDF được tính một lần. Nội dung do dự án diễn giải và tính toán, chưa được tác giả giáo trình thẩm định.',
+    '## Cách đọc','Đ và S là đúng và sai. ! là phủ định, & là hội, | là tuyển bao hàm, -> là kéo theo. Trong phép hợp giải, P1, P2… chỉ tiền đề, ¬G là phủ định kết luận, □ là mệnh đề rỗng. Chỉ giữ các bước dẫn tới □ nên số dòng có thể nhảy.',
+    'SaP nghĩa là mọi S là P, SeP là không S nào là P, SiP là một số S là P, SoP là một số S không là P. Dùng quy ước truyền thống các lớp có phần tử, trừ khi ghi khác. Mỗi cụm chữ trong phản mô hình là một cá thể thuộc đúng những lớp liệt kê. Ví dụ SM thuộc S và M, nằm ngoài P.',
+    '## Bài tập thực hành']
+  const hints={5:'Gán p, q đúng và r, s, u sai.',12:'Thử bốn dạng a, e, i, o theo cả hai chiều với M. Giữ các cặp tiền đề đồng thời thỏa được và không có phản mô hình. Ký hiệu k theo bản in.',15:'Xếp hạng 1–3 và một vị trí ngoài giải. Điều kiện không buộc Nam đứng thứ mấy.',16:'Mỗi lần chỉ đổi một khối lượng ±1 rồi so dấu hai hiệu tổng.',17:'Mỗi viên nhận một cột ba trit. Hai cột khác nhau không được trùng nhau kể cả khi đảo toàn bộ dấu. Mỗi hàng có tổng 0.',18:'Thử các hoán vị quê quán, giữ câu trả lời có ít nhất một vế đúng.',19:'Đặt H = 10 − M. Mỗi cặp điều kiện của cùng một người phải có đúng một vế đúng.',20:'Bài 20–23 cho phép lặp màu như ví dụ trang 128. X là khớp vị trí. Y bằng tổng số màu khớp tính theo số lần xuất hiện chung, trừ X.'}
+  for(const {n,title,method,parts} of book.all()){
+    out.push('### Bài '+n+' · '+title,'*'+method+'*')
+    if(hints[n])out.push(hints[n])
+    for(const r of parts)out.push((r.part==='main'?'':'**'+r.part+')** ')+describe(r.answer,n))
+  }
+  out.push('## Câu hỏi lý thuyết')
+  book.review.forEach((s,i)=>out.push('**'+(i+1)+'.** '+s))
+  return out.join('\n\n')+'\n'
+}
+if(require.main===module)process.stdout.write(render())
+module.exports=render
+
+}
+function req(n){if(!cache[n]){const m={};registry[n](m,req);cache[n]=m.exports}return cache[n]}
+const manual="# Synlog · Lời giải tham khảo\n\nTheo phần Câu hỏi và bài tập, trang in 171–179, Phạm Đình Nghiệm, *Logic học*, NXB ĐHQG TP.HCM. Hai bản lặp trong PDF được tính một lần. Nội dung do dự án diễn giải và tính toán, chưa được tác giả giáo trình thẩm định.\n\n## Cách đọc\n\nĐ và S là đúng và sai. ! là phủ định, & là hội, | là tuyển bao hàm, -> là kéo theo. Trong phép hợp giải, P1, P2… chỉ tiền đề, ¬G là phủ định kết luận, □ là mệnh đề rỗng. Chỉ giữ các bước dẫn tới □ nên số dòng có thể nhảy.\n\nSaP nghĩa là mọi S là P, SeP là không S nào là P, SiP là một số S là P, SoP là một số S không là P. Dùng quy ước truyền thống các lớp có phần tử, trừ khi ghi khác. Mỗi cụm chữ trong phản mô hình là một cá thể thuộc đúng những lớp liệt kê. Ví dụ SM thuộc S và M, nằm ngoài P.\n\n## Bài tập thực hành\n\n### Bài 1 · Phạm trù ngữ nghĩa\n\n*biên soạn*\n\n**a)** Bình là hằng cá thể. Nhà báo là vị từ một ngôi.\n\n**b)** Mai là hằng, nhà báo là vị từ, không là phủ định.\n\n**c)** Mai là hằng, bà ngoại là hàm một ngôi, nhà giáo là vị từ.\n\n**d)** Một số là lượng từ tồn tại, người giới hạn miền, sầu riêng là hằng loại, rất thích là quan hệ.\n\n**e)** Có là lượng từ tồn tại, mình đồng tham chiếu với x. Phủ định tác động lên mong muốn.\n\n**f)** Miền là các loài. Một số là lượng từ tồn tại, gặm nhấm và có ích là hai thuộc tính.\n\n**g)** Có và mọi là hai lượng từ khác phạm vi. Người được yêu là x cố định, người yêu là y.\n\n**h)** Mai, Hằng là hằng. Cũng thế lặp vị từ sinh viên báo chí. Và là hội.\n\n**i)** Mẹ là hàm, bác sĩ là vị từ, nhưng là hội, ở bệnh viện có lượng từ tồn tại ngầm.\n\n**j)** Nếu…thì là kéo theo. Bắn là quan hệ tác nhân, đích, phương tiện. Quá khứ và tương lai được nhân hóa.\n\n**k)** Người ta dùng phổ quát. Phải là tình thái nghĩa vụ, được gộp vào quan hệ ba ngôi để biểu diễn gần đúng trong logic vị từ.\n\n### Bài 2 · Dịch sang logic vị từ\n\n*biên soạn*\n\n**a)** Bao(binh)\n\n**b)** ¬Bao(mai)\n\n**c)** Giao(baNgoai(mai))\n\n**d)** ∃x(Nguoi(x) ∧ RatThich(x,sauRieng))\n\n**e)** ∃x(Nguoi(x) ∧ ¬MuonNoiVe(x,x))\n\n**f)** ∃x(GamNham(x) ∧ Ich(x))\n\n**g)** ∃x(Nguoi(x) ∧ ∀y(Nguoi(y) → Yeu(y,x)))\n\n**h)** SVBC(mai) ∧ SVBC(hang)\n\n**i)** BacSi(me(mai)) ∧ ¬∃y(BenhVien(y) ∧ LamTai(me(mai),y))\n\n**j)** Ban(anh,quaKhu,sungLuc) → Ban(tuongLai,anh,daiBac)\n\n**k)** ∀x(Nguoi(x) → (PhaiDeChung(x,ngua,truoc) ∧ PhaiDeChung(x,cho,sau) ∧ PhaiDeChung(x,nguoi,tuPhia)))\n\n### Bài 3 · Vòng định nghĩa\n\n*biên soạn*\n\nĐịnh nghĩa vòng quanh. Đường thẳng cần mặt phẳng, còn mặt phẳng lại cần đường thẳng. Hai đường thẳng chỉ cho một điểm khi cắt nhau, hai mặt phẳng chỉ cho một giao tuyến khi phân biệt và cắt nhau. Nên chọn các khái niệm nguyên thủy và nêu tiên đề quan hệ.\n\n### Bài 4 · Đổi chất và đảo\n\n*mô hình và diễn giải*\n\n**a)** **A**. Mọi nhà khoa học đoạt Nobel đều là nhà khoa học lớn. Đổi chất → Không nhà khoa học đoạt Nobel nào thuộc phần bù của nhóm nhà khoa học lớn. Đảo → Một số nhà khoa học lớn là nhà khoa học đoạt Nobel. Đảo hạn chế với giả thiết chủ từ có phần tử.\n\n**b)** **I**. Một số nhà khoa học là người chơi nhạc rất giỏi. Đổi chất → Một số nhà khoa học không thuộc phần bù của nhóm người chơi nhạc rất giỏi. Đảo → Một số người chơi nhạc rất giỏi là nhà khoa học. \n\n**c)** **E**. Không người Việt Nam nào là người thích chiến tranh. Đổi chất → Mọi người Việt Nam đều thuộc phần bù của nhóm người thích chiến tranh. Đảo → Không người thích chiến tranh nào là người Việt Nam. \n\n**d)** **A**. Mọi con cá đều là động vật sống dưới nước. Đổi chất → Không con cá nào thuộc phần bù của nhóm động vật sống dưới nước. Đảo → Một số động vật sống dưới nước là con cá. Đảo hạn chế với giả thiết chủ từ có phần tử.\n\n**e)** **A**. Mọi đối tượng đồng nhất với Sao Mộc đều là hành tinh lớn nhất hệ Mặt Trời. Đổi chất → Không đối tượng đồng nhất với Sao Mộc nào thuộc phần bù của nhóm hành tinh lớn nhất hệ Mặt Trời. Đảo → Mọi hành tinh lớn nhất hệ Mặt Trời đều là đối tượng đồng nhất với Sao Mộc. Coi hai tên gọi cùng chỉ một đối tượng duy nhất.\n\n**f)** **A**. Mọi nhà khoa học đoạt Nobel đều là nhà khoa học lớn. Đổi chất → Không nhà khoa học đoạt Nobel nào thuộc phần bù của nhóm nhà khoa học lớn. Đảo → Một số nhà khoa học lớn là nhà khoa học đoạt Nobel. Đảo hạn chế với giả thiết chủ từ có phần tử.\n\n**g)** **A**. Mọi người đều là người có nghĩa vụ sống và làm việc theo pháp luật. Đổi chất → Không người nào thuộc phần bù của nhóm người có nghĩa vụ sống và làm việc theo pháp luật. Đảo → Một số người có nghĩa vụ sống và làm việc theo pháp luật là người. Đảo hạn chế với giả thiết chủ từ có phần tử.\n\n### Bài 5 · Tính chân trị\n\n*tính toán*\n\nGán p, q đúng và r, s, u sai.\n\n**a)** `p->(q->(r|q))` → **Đ**\n\n**b)** `(p&q)->(!r&!q)` → **S**\n\n**c)** `(p|s)|(q->!r)` → **Đ**\n\n**d)** `!((!q&!s)|(p|r))` → **S**\n\n**e)** `(((p->q)&(!p->!r))|(!q&!r))->s` → **S**\n\n**f)** `((p->q)&(!p->r)&(q|r))->(s|r|q)` → **Đ**\n\n### Bài 6 · Phân loại công thức\n\n*tính toán*\n\n**a)** `(!p->!q)->(q->p)` — **hằng đúng** (4/4 hàng đúng). Hàng đúng p=S, q=S.\n\n**b)** `(p->q)->(!(q&r)->!(r&p))` — **hằng đúng** (8/8 hàng đúng). Hàng đúng p=S, q=S, r=S.\n\n**c)** `(p&((p&!q)->r)&((p&!q)->!r))->q` — **hằng đúng** (8/8 hàng đúng). Hàng đúng p=S, q=S, r=S.\n\n**d)** `(p|(q&r))->((p|q)&(p|r))` — **hằng đúng** (8/8 hàng đúng). Hàng đúng p=S, q=S, r=S.\n\n**e)** `(p&(q|r))->((p|q)&(p|r))` — **hằng đúng** (8/8 hàng đúng). Hàng đúng p=S, q=S, r=S.\n\n**f)** `(p->q)->(!p&(!q|r))` — **phụ thuộc** (5/8 hàng đúng). Hàng sai p=S, q=Đ, r=S. Hàng đúng p=S, q=S, r=S.\n\n**g)** `(q&r)->((q|s)&(!r|s))` — **phụ thuộc** (7/8 hàng đúng). Hàng sai q=Đ, r=Đ, s=S. Hàng đúng q=S, r=S, s=S.\n\n**h)** `(p|(q&r))->!((p|q)&(p&!r))` — **phụ thuộc** (6/8 hàng đúng). Hàng sai p=Đ, q=S, r=S. Hàng đúng p=S, q=S, r=S.\n\n### Bài 7 · Phân loại công thức\n\n*tính toán*\n\n**a)** `((p&q)->(r|s))->((!r&!s)->(!p|!q))` — **hằng đúng** (16/16 hàng đúng). Hàng đúng p=S, q=S, r=S, s=S.\n\n**b)** `((p|q)->(r&s))->((!r|!s)->(!p&!q))` — **hằng đúng** (16/16 hàng đúng). Hàng đúng p=S, q=S, r=S, s=S.\n\n**c)** `((p&q)->(r|s))->((!r|!s)->(!p&!q))` — **phụ thuộc** (8/16 hàng đúng). Hàng sai p=Đ, q=S, r=S, s=S. Hàng đúng p=S, q=S, r=S, s=S.\n\n**d)** `((p|q)->(r&s))->((!r&!s)->(!p|!q))` — **hằng đúng** (16/16 hàng đúng). Hàng đúng p=S, q=S, r=S, s=S.\n\n**e)** `((p|q)->(r&s))->((!r|!s)->(!p&!q))` — **hằng đúng** (16/16 hàng đúng). Hàng đúng p=S, q=S, r=S, s=S.\n\n**f)** `((p&q)->(r|s))->((!r&!s)->(!p|!q))` — **hằng đúng** (16/16 hàng đúng). Hàng đúng p=S, q=S, r=S, s=S.\n\n### Bài 8 · Hình vuông logic\n\n*biên soạn*\n\n**a)** A đúng kéo theo I đúng nếu có người. E và O sai. Ví dụ tồn tại người có quyền mưu cầu hạnh phúc.\n\n**b)** O đúng làm A sai. Không thể khẳng định mọi sinh viên học logic. I và E chưa xác định vì vẫn có thể không ai học.\n\n**c)** Không thể dùng cạnh bên để chọn đích danh một người. Cần thêm tiền đề Hồ Chí Minh là người Việt Nam, sau đó đặc biệt hóa và áp dụng modus ponens.\n\n### Bài 9 · Kiểm tra suy luận\n\n*mô hình và diễn giải*\n\n**a)** `PaM, SeM ⊢ SeP` — **hợp lệ**. P thú, M nuôi con bằng sữa, S đà điểu. Loại trừ theo thuộc tính cần.\n\n**b)** `PaM, SeM ⊢ SeP` — **hợp lệ**. P nước mưa, M mặn, S mẫu nước. Hợp lệ về hình thức dù đại tiền đề sai thực tế.\n\n**c)** `MeP, MaS ⊢ SoP` — **hợp lệ**. M rắn, S động vật, P có chân. Cần có rắn để lấy nhân chứng. Không còn hợp lệ nếu cho phép lớp rỗng.\n\n**d)** Không có trung từ chung. “Sinh viên này” chỉ một cá nhân, chưa có dữ kiện người đó là Nam.\n\n**e)** `MaP, SaM ⊢ SaP` — **hợp lệ**. M người, P biết làm thuốc, S Hải Thượng Lãn Ông. Đúng nếu từng người có thuộc tính P. Cách đọc tập thể về loài người không cho phép phân phối cho cá nhân.\n\n**f)** `PaM, SaM ⊢ SaP` — **không hợp lệ**. P đổi mới, M phát triển nhanh, S nước ta. Trung từ không chu diên, khẳng định hậu kiện. Phản mô hình SM, MP.\n\n**g)** `PiM, SeM ⊢ SeP` — **không hợp lệ**. P chim, M biết bay, S đà điểu. Một số chim biết bay vẫn cho phép chim không bay. P bị mở rộng ở kết luận. Phản mô hình SP, MP.\n\n### Bài 10 · Hình và chu diên\n\n*mô hình và diễn giải*\n\n**a)** `MeP, MiS ⊢ SeP` — **không hợp lệ**. EIE hình III sai. S không chu diên trong MiS nhưng chu diên trong SeP. Phản mô hình SM, SP.\n\n**b)** `MeP, SiM ⊢ SoP` — **hợp lệ**. EIO hình I hợp lệ. Nhân chứng thuộc S và M nằm ngoài P.\n\n**c)** AAA hình III. MaP có M+, P−. MaS có M+, S−. SaP đòi S+ nên không hợp lệ. Có thể kết luận SiP nếu có M.\n\n### Bài 11 · Quan hệ bắc cầu\n\n*biên soạn*\n\nKhông hợp lệ. Thống trị là quan hệ hai ngôi, chưa cho tính bắc cầu. Phản mô hình có đúng hai cặp (đàn bà, đàn ông) và (đàn ông, thế giới), thiếu cặp (đàn bà, thế giới).\n\n### Bài 12 · Khôi phục tiền đề\n\n*mô hình và diễn giải*\n\nThử bốn dạng a, e, i, o theo cả hai chiều với M. Giữ các cặp tiền đề đồng thời thỏa được và không có phản mô hình. Ký hiệu k theo bản in.\n\n**a)** `MaP + ? ⇒ SoP` → không có tiền đề hợp lệ trong 8 khả năng.\n\n**b)** `MiP + ? ⇒ SoP` → không có tiền đề hợp lệ trong 8 khả năng.\n\n**c)** `PeM + ? ⇒ SeP` → SaM.\n\n**d)** `SiM + ? ⇒ SiP` → MaP.\n\n**e)** `MiP + ? ⇒ SaP` → không có tiền đề hợp lệ trong 8 khả năng.\n\n**f)** `SoM + ? ⇒ SoP` → PaM.\n\n**g)** `SaM + ? ⇒ SeP` → PeM hoặc MeP.\n\n**k)** `SiM + ? ⇒ SeP` → không có tiền đề hợp lệ trong 8 khả năng.\n\n### Bài 13 · Diễn dịch\n\n*mô hình và diễn giải*\n\n**a)** `g->(c|l), g&!l ⊢ c` — **hợp lệ**. g giá tăng, c thiếu cung, l lạm phát\n\n~~~text\n1. !g ∨ c ∨ l  ←  P1\n2. g  ←  P2\n3. !l  ←  P2\n4. !c  ←  ¬G\n5. c ∨ l  ←  2 + 1 trên g\n8. c  ←  5 + 3 trên l\n11. □  ←  8 + 4 trên c\n~~~\n\n**b)** `(p&q)->k, !k ⊢ !p|!q` — **hợp lệ**. p lập trình, q toán quy hoạch, k giải quyết được\n\n~~~text\n1. !p ∨ !q ∨ k  ←  P1\n2. !k  ←  P2\n3. p  ←  ¬G\n4. q  ←  ¬G\n5. !p ∨ !q  ←  2 + 1 trên !k\n8. !q  ←  5 + 3 trên !p\n11. □  ←  8 + 4 trên !q\n~~~\n\n**c)** `g->w, g|d, d->!l, l ⊢ w` — **hợp lệ**. g giá cao, w lương cao, d điều tiết, l lạm phát\n\n~~~text\n1. !g ∨ w  ←  P1\n2. d ∨ g  ←  P2\n3. !d ∨ !l  ←  P3\n4. l  ←  P4\n5. !w  ←  ¬G\n6. d ∨ w  ←  2 + 1 trên g\n8. !d  ←  4 + 3 trên l\n11. d  ←  6 + 5 trên w\n15. □  ←  11 + 8 trên d\n~~~\n\n**d)** `(t&n)->(v|h), t&!n ⊢ !v&!h` — **không hợp lệ**. t tốt nghiệp, n giỏi ngoại ngữ, v vào viện, h học tiếp. Lỗi phủ định tiền kiện. Phản mô hình h=Đ, n=S, t=Đ, v=S. Bão hòa 5 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n### Bài 14 · Kiểm tra công thức suy luận\n\n*tính toán*\n\n**a)** `((!p->!q)&p)->!p` — **suy luận không hợp lệ, phụ thuộc** (2/4 hàng đúng). Hàng sai p=Đ, q=S. Hàng đúng p=S, q=S.\n\n**b)** `((p->!q)|(!p->!q))->!q` — **suy luận không hợp lệ, phụ thuộc** (2/4 hàng đúng). Hàng sai p=S, q=Đ. Hàng đúng p=S, q=S.\n\n### Bài 15 · Xếp giải\n\n*tính toán*\n\nXếp hạng 1–3 và một vị trí ngoài giải. Điều kiện không buộc Nam đứng thứ mấy.\n\nĐã xét 24 trường hợp. **3 nghiệm.**\n\n- Nam = 1, Bình = 2, Mai = 3, Hạnh = không giải\n- Nam = 2, Bình = 1, Mai = 3, Hạnh = không giải\n- Nam = 3, Bình = 1, Mai = 2, Hạnh = không giải\n\n### Bài 16 · Viên khác khối lượng\n\n*tính toán*\n\nMỗi lần chỉ đổi một khối lượng ±1 rồi so dấu hai hiệu tổng.\n\nĐã xét 12 trường hợp. **1 nghiệm.**\n\n- color = xanh, direction = nhẹ\n\n### Bài 17 · 13 viên và 3 lần cân\n\n*tính toán*\n\nMỗi viên nhận một cột ba trit. Hai cột khác nhau không được trùng nhau kể cả khi đảo toàn bộ dấu. Mỗi hàng có tổng 0.\n\nLần 1 cân 6, 10, 11, 12 với 5, 7, 8, 9. Lần 2 cân 5, 7, 11, 12 với 2, 3, 4, 6. Lần 3 cân 2, 5, 8, 10 với 1, 4, 7, 11. +1 nếu trái nặng hơn, −1 nếu phải nặng hơn, 0 nếu cân bằng. Tra ba kết quả theo thứ tự. 0,0,0 xác định viên 13 nhưng không xác định nặng hay nhẹ. Mỗi mã dưới đây và mã đổi toàn bộ dấu đều chỉ cùng một viên.\n\n`0,0,-1` → 1 · `0,-1,1` → 2 · `0,-1,0` → 3 · `0,-1,-1` → 4 · `-1,1,1` → 5 · `1,-1,0` → 6 · `-1,1,-1` → 7 · `-1,0,1` → 8 · `-1,0,0` → 9 · `1,0,1` → 10 · `1,1,-1` → 11 · `1,1,0` → 12 · `0,0,0` → 13\n\n### Bài 18 · Ghép quê quán\n\n*tính toán*\n\nThử các hoán vị quê quán, giữ câu trả lời có ít nhất một vế đúng.\n\nĐã xét 120 trường hợp. **1 nghiệm.**\n\n- Anh = Bắc Ninh, Bình = Nghệ An, Cúc = Tiền Giang, Doan = Hà Tây, An = Cần Thơ\n\n### Bài 19 · Chia kẹo\n\n*tính toán*\n\nĐặt H = 10 − M. Mỗi cặp điều kiện của cùng một người phải có đúng một vế đúng.\n\nĐã xét 11 trường hợp. **1 nghiệm.**\n\n- Mai = 4, Hằng = 6\n\n### Bài 20 · Đoán màu\n\n*tính toán*\n\nBài 20–23 cho phép lặp màu như ví dụ trang 128. X là khớp vị trí. Y bằng tổng số màu khớp tính theo số lần xuất hiện chung, trừ X.\n\nĐã xét 1296 trường hợp. Số ứng viên sau từng gợi ý là 312 → 4 → 1. **1 nghiệm.**\n\n- cam → nâu → đỏ → xanh\n\n### Bài 21 · Đoán màu\n\n*tính toán*\n\nĐã xét 1296 trường hợp. Số ứng viên sau từng gợi ý là 152 → 31 → 6 → 3 → 1. **1 nghiệm.**\n\n- nâu → nâu → cam → tím\n\n### Bài 22 · Đoán màu\n\n*tính toán*\n\nĐã xét 1296 trường hợp. Số ứng viên sau từng gợi ý là 152 → 16 → 4 → 2 → 1. **1 nghiệm.**\n\n- vàng → cam → vàng → xanh\n\n### Bài 23 · Tính nhất quán của gợi ý\n\n*tính toán*\n\nĐã xét 1296 trường hợp. Số ứng viên sau từng gợi ý là 252 → 14 → 3 → 0. **Vô nghiệm.**\n\n### Bài 24 · Hợp giải\n\n*tính toán*\n\n**a)** `p|q|s, !p|r, !q|r, !s|r ⊢ r` — **hợp lệ**. \n\n~~~text\n1. p ∨ q ∨ s  ←  P1\n2. !p ∨ r  ←  P2\n3. !q ∨ r  ←  P3\n4. !s ∨ r  ←  P4\n5. !r  ←  ¬G\n6. q ∨ r ∨ s  ←  2 + 1 trên !p\n12. r ∨ s  ←  6 + 3 trên q\n18. r  ←  12 + 4 trên s\n22. □  ←  18 + 5 trên r\n~~~\n\n**b)** `p|r, q|r, !p|r ⊢ r` — **hợp lệ**. \n\n~~~text\n1. p ∨ r  ←  P1\n2. q ∨ r  ←  P2\n3. !p ∨ r  ←  P3\n4. !r  ←  ¬G\n5. r  ←  3 + 1 trên !p\n9. □  ←  5 + 4 trên r\n~~~\n\n**c)** `p|!q|!r, s|q, !s|r, q|p ⊢ s` — **không hợp lệ**.  Phản mô hình p=S, q=Đ, r=S, s=S. Bão hòa 14 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**d)** `p&q, p|r|s, p->(q|r), !q|!s ⊢ s` — **không hợp lệ**. Bỏ dấu ngoặc đóng dư sau s trong đề. Phản mô hình p=Đ, q=Đ, r=S, s=S. Bão hòa 13 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**e)** `(p|q|!r)->u, s|r|q, !p|u, q->u, !r->q, s->u, !u ⊢ u` — **không hợp lệ**.  Phản mô hình p=S, q=S, r=Đ, s=S, u=S. Bão hòa 14 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n### Bài 25 · Hợp giải\n\n*tính toán*\n\n**a)** `(p|q|!r)->u, s|r, !p|u, q->u, s->u, !u ⊢ r->u` — **không hợp lệ**.  Phản mô hình p=S, q=S, r=Đ, s=S, u=S. Bão hòa 10 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**b)** `p|q|!r, s|r, !p->(r|s), !q|s|u, p|!r ⊢ u&s` — **không hợp lệ**.  Phản mô hình p=Đ, q=S, r=Đ, s=S, u=S. Bão hòa 32 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**c)** `(p&q)->r, !r, s|r, !p|s, !q|s|u, p|!q ⊢ u|!q` — **hợp lệ**. \n\n~~~text\n1. !p ∨ !q ∨ r  ←  P1\n2. !r  ←  P2\n3. r ∨ s  ←  P3\n4. !p ∨ s  ←  P4\n5. !q ∨ s ∨ u  ←  P5\n6. !q ∨ p  ←  P6\n7. !u  ←  ¬G\n8. q  ←  ¬G\n9. !p ∨ !q  ←  2 + 1 trên !r\n16. !q  ←  9 + 6 trên !p\n19. □  ←  16 + 8 trên !q\n~~~\n\n**d)** `(p|q|!r)->u, s|r, !p|u, q->u, s->u, r|!u ⊢ r->u` — **không hợp lệ**.  Phản mô hình p=S, q=S, r=Đ, s=S, u=S. Bão hòa 14 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**e)** `p->r, q->r, s|w, q|p, !r|w, q|s|r ⊢ !r&s` — **không hợp lệ**.  Phản mô hình p=Đ, q=S, r=Đ, s=S, w=Đ. Bão hòa 21 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n### Bài 26 · Hợp giải\n\n*tính toán*\n\n**a)** `p|q|!s, !p|r, !q|r, !s|r, !p|s|r ⊢ r` — **không hợp lệ**.  Phản mô hình p=S, q=S, r=S, s=S. Bão hòa 16 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**b)** `p->r, !q|!s|r, !p->r ⊢ s|r` — **hợp lệ**. \n\n~~~text\n1. !p ∨ r  ←  P1\n2. !q ∨ !s ∨ r  ←  P2\n3. p ∨ r  ←  P3\n4. !s  ←  ¬G\n5. !r  ←  ¬G\n6. r  ←  3 + 1 trên p\n10. □  ←  6 + 5 trên r\n~~~\n\n**c)** `p|(!q->!r), (s|q)&u, !s|r, q|p ⊢ p->s` — **không hợp lệ**.  Phản mô hình p=Đ, q=Đ, r=S, s=S, u=Đ. Bão hòa 10 mệnh đề phân biệt mà không sinh mệnh đề rỗng.\n\n**d)** `p&q, p|(r&s), p->(q|r), !q|!s ⊢ s->(r->p)` — **hợp lệ**. \n\n~~~text\n1. p  ←  P1\n2. q  ←  P1\n3. p ∨ r  ←  P2\n4. p ∨ s  ←  P2\n5. !p ∨ q ∨ r  ←  P3\n6. !q ∨ !s  ←  P4\n7. s  ←  ¬G\n8. r  ←  ¬G\n9. !p  ←  ¬G\n16. □  ←  9 + 1 trên !p\n~~~\n\n**e)** `(p|q|!r)&u, s|r|q, !p|u, q|u|!q, !r->q, s->u, !u ⊢ r->u` — **hợp lệ**. Tiền đề đầu kéo theo u, trái với ¬u. Theo logic cổ điển, mọi kết luận đều suy ra được. Tập tiền đề mâu thuẫn.\n\n~~~text\n1. !r ∨ p ∨ q  ←  P1\n2. u  ←  P1\n3. q ∨ r ∨ s  ←  P2\n4. !p ∨ u  ←  P3\n5. q ∨ r  ←  P5\n6. !s ∨ u  ←  P6\n7. !u  ←  P7\n8. r  ←  ¬G\n13. □  ←  7 + 2 trên !u\n~~~\n\n### Bài 27 · Quy nạp nhân quả\n\n*biên soạn*\n\nPhương pháp dị biệt (khác biệt) của Mill. So sánh nhóm dùng thuốc với nhóm đối chứng dùng giả dược. Chênh lệch quan sát là 68 điểm phần trăm. Suy luận quy nạp phụ thuộc việc kiểm soát các khác biệt khác giữa hai nhóm.\n\n### Bài 28 · Phân tích lập luận\n\n*biên soạn*\n\nPhép tương tự nhắc rằng chưa cảm nhận không đồng nghĩa không có nguy cơ. Tuy nhiên cảm giác lạnh và khả năng nhìn thấy đá có cơ chế khác nhau nên phép so sánh chưa đủ chứng minh phải mặc áo. Lời đe dọa cuối là viện đến sức mạnh nếu được dùng thay lý lẽ.\n\n## Câu hỏi lý thuyết\n\n**1.** Nhận thức trừu tượng tách cái bản chất, khái quát nhiều trường hợp và phản ánh gián tiếp qua khái niệm, phán đoán, suy luận. Nó dựa vào kinh nghiệm cảm tính và ngôn ngữ.\n\n**2.** Logic học nghiên cứu hình thức, quy luật và phương pháp suy luận đúng. Tính hợp lệ xét quan hệ giữa tiền đề và kết luận.\n\n**3.** Hình thức là cấu trúc giữ lại khi thay nội dung cụ thể bằng biến. Quy luật là quan hệ tất yếu giữa các thành phần, ví dụ từ p và p→q suy ra q.\n\n**4.** Dùng để kiểm tra chứng minh toán, phát hiện mâu thuẫn trong yêu cầu phần mềm, đánh giá lập luận pháp lý và xây dựng máy suy diễn.\n\n**5.** Đồng nhất giữ nghĩa nhất quán. Phi mâu thuẫn cấm cùng khẳng định và phủ định một điều cùng phương diện. Bài trung cho p∨¬p trong logic cổ điển. Lý do đầy đủ đòi căn cứ. Các quy tắc nền này bảo đảm tính xác định, nhất quán, dứt khoát và có căn cứ.\n\n**6.** Khái niệm phản ánh dấu hiệu chung, bản chất. Nội hàm là hệ dấu hiệu, ngoại diên là các đối tượng thỏa chúng. Thêm điều kiện thường làm hẹp ngoại diên.\n\n**7.** Đồng nhất khi ngoại diên bằng nhau. Phụ thuộc khi một lớp nằm trong lớp kia. Tương phản khi hai cực loại nhau nhưng chưa phủ hết miền. Mâu thuẫn khi hai lớp là phần bù của nhau.\n\n**8.** Đơn nhất chỉ một đối tượng, chung chỉ nhiều đối tượng. Tập hợp xét cả nhóm như một chỉnh thể, phân liệt áp dụng dấu hiệu cho từng thành viên. Đội vô địch không có nghĩa từng người vô địch cá nhân.\n\n**9.** Định nghĩa làm rõ nghĩa tên gọi hoặc bản chất đối tượng. Có định nghĩa duy danh, thực, tường minh hoặc qua ngữ cảnh. Có thể nêu loại gần và khác biệt loài hoặc cách tạo. Phải tương xứng, rõ nghĩa, tránh vòng quanh và phủ định không cần thiết.\n\n**10.** Phân chia tách ngoại diên theo một tiêu chí tại mỗi cấp. Các phần phải loại nhau, phủ đủ toàn bộ, liên tục về cấp và giữ nguyên cơ sở chia.\n\n**11.** Phân loại là phân chia có hệ thống thành các lớp. Ví dụ chia số nguyên thành chẵn và lẻ, chia tam giác theo góc thành nhọn, vuông và tù.\n\n**12.** Phán đoán là nội dung có thể đúng hoặc sai. Câu là cách biểu đạt. Nhiều câu có thể cùng diễn đạt một phán đoán, câu mệnh lệnh thường không có giá trị chân lý.\n\n**13.** Phán đoán thuộc tính đơn gán hoặc loại thuộc tính P đối với chủ từ S. Cấu trúc có lượng từ, S, hệ từ và P. Xét chất có khẳng định và phủ định, xét lượng có toàn thể, bộ phận và đơn nhất.\n\n**14.** A mọi S là P phân phối S. E không S nào là P phân phối cả hai. I một số S là P không phân phối bên nào. O một số S không là P phân phối P. Phân phối còn gọi là chu diên.\n\n**15.** Hình vuông truyền thống nối A–O, E–I bằng quan hệ mâu thuẫn, A–E tương phản, I–O dưới tương phản, A→I và E→O phụ thuộc khi S khác rỗng.\n\n**16.** Phủ định đảo chân trị. Hội cần cả hai đúng, tuyển bao hàm cần ít nhất một đúng. Kéo theo chỉ sai với tiền kiện đúng và hậu kiện sai. Tương đương đúng khi cùng chân trị. Với p đúng q sai thì p∧q sai còn p∨q đúng.\n\n**17.** Bảng chân lý liệt kê 2^n phép gán cho n biến. Lập cột biến, tính các công thức con từ trong ra ngoài rồi đọc cột kết quả.\n\n**18.** Hằng đúng khi mọi hàng đúng, như p∨¬p. Hằng sai khi mọi hàng sai, như p∧¬p. Nếu có cả hai loại hàng thì công thức phụ thuộc phép gán.\n\n**19.** Đảo đổi chỗ S và P. E và I đảo nguyên lượng. A đảo thành I nếu có S. O không đảo hợp lệ nói chung. Ví dụ mọi mèo là thú cho một số thú là mèo nếu có mèo.\n\n**20.** Đổi chất đảo khẳng định và phủ định đồng thời lấy phần bù vị từ. SaP thành Se¬P, SeP thành Sa¬P, SiP thành So¬P, SoP thành Si¬P. Ví dụ không mèo nào là cá nghĩa là mọi mèo thuộc lớp không phải cá.\n\n**21.** Đối lập vị từ bằng đổi chất rồi đảo. A cho ¬P e S, E cho ¬P i S nếu có S, I không áp dụng chung, O cho ¬P i S. Ví dụ mọi mèo là thú nên không cá thể ngoài lớp thú nào là mèo.\n\n**22.** Dựa vào quan hệ chân trị trên hình vuông để suy điều bắt buộc. Nếu O đúng thì A sai, còn I chưa xác định. Nếu A đúng và S có phần tử thì I đúng, E và O sai.\n\n**23.** Tam đoạn luận đơn có hai tiền đề, kết luận S–P, trung từ M. Bốn hình lần lượt MP/SM, PM/SM, MP/MS, PM/MS. Cái khẳng định hay phủ định toàn lớp áp dụng cho từng phần tử. Cần đúng ba thuật ngữ, M chu diên ít nhất một lần, không mở rộng hạn từ, không hai tiền đề phủ định hoặc hai bộ phận. Một phủ định cho kết luận phủ định, một bộ phận cho kết luận bộ phận. Ví dụ MaP, SaM ⇒ SaP.\n\n**24.** Tam đoạn luận tỉnh lược bỏ tiền đề hoặc kết luận. Xác định S,P từ kết luận, tìm M, thử hướng ghép và dạng A/E/I/O, bác bằng phản mô hình. Ví dụ SaM ⇒ SaP cần MaP. MaP ⇒ SaP có thể thêm SaM. MaP, SaM ngầm kết luận SaP.\n\n**25.** Tam đoạn phức ghép nhiều bước khi kết luận trước là tiền đề sau. Đúng khi từng mắt xích hợp lệ và thuật ngữ giữ nghĩa. Dạng rút gọn ẩn kết luận trung gian. Ví dụ A⊆B⊆C⊆D cho A⊆D.\n\n**26.** Khẳng định tiền kiện dùng p→q và p để suy q. Phủ định hậu kiện dùng p→q và ¬q suy ¬p. Chuỗi p→q, q→r cho p→r. Có thể xét trường hợp p∨q với cả hai kéo theo r. Tránh suy ngược q⇒p.\n\n**27.** Từ p∨q và ¬p suy q. Chỉ với tuyển loại trừ mới suy ¬q từ p. Ví dụ số nguyên chẵn hoặc lẻ, biết chẵn thì loại lẻ. Phân trường hợp phải phủ đủ lựa chọn.\n\n**28.** Quy nạp đi từ các quan sát tới nhận định chung. Tiền đề nêu mẫu và thuộc tính, kết luận mở rộng ra lớp. Quy nạp hoàn toàn xét đủ miền hữu hạn, không hoàn toàn gồm quy nạp phổ thông và khoa học, thường chỉ cho xác suất.\n\n**29.** Quy nạp giúp phát hiện mẫu, lập giả thuyết và dự báo. Quan sát nhiều kim loại giãn nở khi nóng gợi giả thuyết cần kiểm nghiệm thêm.\n\n**30.** Tăng cỡ mẫu, chọn mẫu đại diện, phân tầng, chủ động tìm ngoại lệ, kiểm soát nhiễu và lặp lại độc lập. Mẫu lớn thiên lệch vẫn có thể gây sai.\n\n**31.** Các phương pháp Mill gồm tương đồng, dị biệt, phối hợp hai phương pháp, biến đổi đồng thời và phần dư. So sánh yếu tố chung, yếu tố thay đổi hoặc phần chưa được giải thích để đề xuất nguyên nhân.\n\n**32.** Tương tự chuyển một thuộc tính từ nguồn sang đích dựa trên điểm chung liên quan. Hai hệ cùng cấu trúc và nguồn có thêm tính chất Q thì dự đoán đích có Q. Có tương tự thuộc tính và quan hệ, chặt chẽ hoặc lỏng.\n\n**33.** Tương tự gợi mô hình và giả thuyết. Ví dụ dùng dòng nước để giải thích dòng điện hoặc mô hình cầu thu nhỏ để khảo sát tải. Kết luận phải kiểm chứng trong miền đích.\n\n**34.** Ưu tiên điểm giống có quan hệ nhân quả với tính chất cần chuyển. Kiểm tra khác biệt quan trọng, điều kiện biên, ví dụ phản đối và thử nghiệm độc lập.\n\n**35.** Mô hình hóa dựa trên tương tự về cấu trúc hoặc quan hệ. Ví dụ thí nghiệm khí động trên mô hình máy bay cần bảo đảm các điều kiện đồng dạng thích hợp trước khi ngoại suy.\n\n**36.** Chứng minh dùng luận cứ và phép suy luận để xác lập luận đề. Luận đề phải xác định, giữ nguyên nghĩa. Luận cứ đúng, độc lập với kết luận, đủ sức nâng đỡ nó. Có chứng minh trực tiếp hoặc gián tiếp như phản chứng.\n\n**37.** Bác bỏ có thể chỉ ra phản ví dụ cho mệnh đề phổ quát, chứng minh phủ định, chỉ ra luận cứ sai hoặc bước suy luận sai. Phản ví dụ dứt khoát nhưng phải đúng miền. Bác luận cứ hay cách suy chỉ làm hỏng chứng minh, chưa đủ bác kết luận.\n\n**38.** Ngụy biện tạo cảm giác thuyết phục bằng lập luận sai. Công kích người nói thay vì xét chứng cứ, ép chọn giữa hai phương án khi còn cách khác, hoặc đe dọa để buộc chấp nhận. Tách tiền đề và kết luận, kiểm tra nghĩa từ, tìm phản ví dụ và hỏi chứng cứ.\n";
+const $=id=>document.getElementById(id),book=req('./book'),k=req('./kernel')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/[*]([^*]+)[*]/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')
+function md(s){
+  return s.split(/\n\n+/).map(p=>{
+    if(p.startsWith('~~~'))return '<pre>'+esc(p.split('\n').slice(1,-1).join('\n'))+'</pre>'
+    if(p.startsWith('#'))return '<h3>'+inline(p.replace(/^#+ /,''))+'</h3>'
+    return '<p>'+inline(p).replaceAll('\n','<br>')+'</p>'
+  }).join('')
+}
+function button(parent,title,fn,cls=''){
+  const b=document.createElement('button')
+  b.textContent=title;b.onclick=fn;b.className=cls;$(parent).append(b);return b
+}
+function knot(){
+  const ctx=$('art').getContext('2d')
+  ctx.scale(2,2);ctx.translate(296,233)
+  const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
+  const curve=t=>[69*(sin(t)+2*sin(2*t)),62*(cos(t)-2*cos(2*t)),76*sin(3*t)]
+  function point(t,u){
+    const [x,y,z]=curve(t),[a,b,c]=curve(t+.0001)
+    const dx=a-x,dy=b-y,dz=c-z,L=Math.hypot(dx,dy),H=Math.hypot(L,dz),r=29
+    return [x+r*(-dy*cos(u)-dx*dz/H*sin(u))/L,y+r*(dx*cos(u)-dy*dz/H*sin(u))/L,z+r*L/H*sin(u)]
+  }
+  ctx.strokeStyle='#909a9880';ctx.lineWidth=.7;ctx.setLineDash([4,5])
+  ctx.beginPath();ctx.arc(0,0,175,0,tau);ctx.moveTo(-267,0);ctx.lineTo(270,0);ctx.moveTo(0,-199);ctx.lineTo(0,193);ctx.stroke();ctx.setLineDash([])
+  const faces=[],N=170,M=32
+  const mesh=Array.from({length:N},(_,i)=>Array.from({length:M},(_,j)=>point(i*tau/N,j*tau/M)))
+  mesh.forEach((row,i)=>row.forEach((p,j)=>{
+    const next=mesh[(i+1)%N],l=(j+1)%M
+    const q=[p,next[j],next[l],row[l]]
+    faces.push({q,z:q.reduce((s,v)=>s+v[2],0)})
+  }))
+  ctx.lineJoin='round'
+  for(const {q} of faces.sort((a,b)=>a.z-b.z)){
+    ctx.beginPath();q.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath()
+    ctx.fillStyle='#f8f7f2';ctx.fill();ctx.strokeStyle='#192f40';ctx.lineWidth=.83;ctx.stroke()
+  }
+  for(const [x,y,t] of [[-175,0,'p'],[175,0,'q'],[0,-182,'r']]){
+    ctx.fillStyle='#c04122';ctx.beginPath();ctx.arc(x,y,6,0,tau);ctx.fill()
+    ctx.font='italic 21px Georgia';ctx.fillText(t,x+(x<0?-39:27),y-23)
+  }
+}
+knot()
+$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))}
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+const links=[...document.querySelectorAll('nav a')]
+function highlight(){
+  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<140).pop()
+  links.forEach(a=>a.classList.toggle('on',a===current))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+const modes=[
+ ['Bảng chân lý','(p ∧ (p → q)) → q','Dùng tối đa 8 biến. Nhấn Ctrl + Enter để chạy.'],
+ ['Hợp giải','r\np ∨ q\n¬p ∨ r\n¬q ∨ r','Dòng đầu là kết luận, mỗi dòng sau là một tiền đề.'],
+ ['Tam đoạn luận','MeP SiM SoP','Nhập hai tiền đề và kết luận. a, e, i, o lần lượt là mọi, không, một số, một số không.'],
+ ['Khôi phục tiền đề','PeM SeP','Nhập một tiền đề và kết luận, ngăn cách bằng dấu cách.']
+]
+let mode=0
+modes.forEach(([t],i)=>button('tabs',t,()=>setup(i)))
+function setup(i,example){
+  mode=i;[...$('tabs').children].forEach((b,j)=>b.classList.toggle('active',i===j))
+  $('expr').value=example||modes[i][1];$('tip').textContent=modes[i][2]
+  $('label').textContent=['Biểu thức','Kết luận và tiền đề','Dạng suy luận','Dữ kiện'][i]
+  $('expr').style.height=i===1?'180px':'90px'
+  $('keys').replaceChildren()
+  if(i<2)for(const key of ['¬','∧','∨','→','(',')'])button('keys',key,()=>{
+    const e=$('expr');e.setRangeText(key,e.selectionStart,e.selectionEnd,'end');e.focus();e.dispatchEvent(new Event('input'))
+  })
+  else $('keys').innerHTML='<label><input id="modern" type="checkbox" style="width:auto"> Cho phép lớp rỗng</label>'
+  run()
+}
+const expr=$('expr')
+expr.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()}
+expr.oninput=()=>{$('badge').textContent='';$('result').textContent='Chạy lại để xem kết quả mới.'}
+$('keys').onchange=run
+$('reset').onclick=()=>setup(mode)
+$('run').onclick=run
+function run(){
+  const raw=expr.value.trim(),out=$('result'),tag=$('badge')
+  tag.textContent=''
+  try{
+    const names=[...new Set(raw.match(/[a-zA-Z][a-zA-Z0-9_]*/g))].sort()
+    if(!raw||raw.length>450||names.length>8)throw Error('Nhập từ 1 đến 450 ký tự và tối đa 8 biến.')
+    if(!mode){
+      const f=k.parse(raw),stats=k.truth(raw)
+      tag.textContent=stats.result
+      let html='<table><thead><tr>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>Kết quả</th></tr></thead><tbody>'
+      for(let i=0;i<stats.total;i++){
+        const v=Object.fromEntries(names.map((x,j)=>[x,!(i&(1<<(names.length-j-1)))]))
+        html+='<tr>'+[...Object.values(v),k.evaluate(f,v)].map(x=>x?'<td>Đ</td>':'<td class="no">S</td>').join('')+'</tr>'
+      }
+      out.innerHTML=html+'</tbody></table><p>'+stats.yes+'/'+stats.total+' hàng đúng · Đ = đúng, S = sai</p>'
+    }else if(mode===1){
+      const [goal,...p]=raw.split(/\n+/).map(x=>x.trim())
+      if(!p.length||names.length>5||raw.length>150)throw Error('Cần ít nhất một tiền đề. Tối đa 5 biến và 150 ký tự.')
+      const r=k.resolve(p,goal)
+      tag.textContent=r.valid?'Hợp lệ':'Không hợp lệ'
+      const proof=r.proof.map(x=>x.id+'. '+(x.clause.join(' ∨ ')||'□')+' ← '+(Array.isArray(x.from)?x.from.join(', '):x.from)).join('\n')
+      out.innerHTML=(r.inconsistent?'<p>Tiền đề mâu thuẫn.</p>':'')+(r.counter?'<p>Phản mô hình '+esc(JSON.stringify(r.counter))+'</p>':'')+'<pre>'+esc(proof)+'</pre>□ là mệnh đề rỗng. ¬G là phủ định kết luận.'
+    }else{
+      const a=raw.split(/\s+/),exist=!$('modern').checked
+      if(a.length!==5-mode||a.some(x=>!(/^[SMP][aeio][SMP]$/).test(x)))throw Error('Kiểm tra số lượng và cú pháp, ví dụ '+modes[mode][1])
+      if(mode===2){
+        const r=k.syllogism(...a,exist)
+        out.textContent=r.inconsistent?'Hai tiền đề mâu thuẫn.':r.valid?'Hợp lệ. Không tồn tại phản mô hình.':'Không hợp lệ. Phản mô hình gồm các cá thể thuộc các nhóm '+r.counter.join(', ')+'.'
+      }else out.textContent='Tiền đề phù hợp — '+(k.restore(...a,exist).join(' hoặc ')||'không tìm thấy')
+    }
+  }catch(e){out.textContent=e.message}
+}
+setup(0)
+const chapters=manual.split('### Bài ').slice(1).map(s=>s.split('## Câu hỏi lý thuyết')[0].trim())
+const prompts=['Phân loại các thành phần ngữ nghĩa.','Viết công thức vị từ cho câu tương ứng.','Điểm, đường thẳng và mặt phẳng có thể được định nghĩa vòng qua nhau không?','Xác định dạng A/E/I/O, đổi chất rồi đảo.','Với p, q đúng và r, s, u sai, hãy tính chân trị.','Phân loại công thức và tìm một phép gán làm chứng.','Thử kiểm tra bằng bảng chân lý.','Xét các quan hệ trên hình vuông logic.','Kiểm tra tính hợp lệ và tìm lỗi nếu có.','Xét dạng tam đoạn luận và tính chu diên.','Nếu A thống trị B và B thống trị C, có thể suy A thống trị C không?','Tìm tiền đề ghép với dữ kiện để suy ra kết luận.','Kiểm tra suy luận với các tiền đề dưới đây.','Kết luận có tất yếu không?','Nam có giải. Mai nhì hoặc ba, Bình cao hơn Mai. Hạnh nhất hoặc ngoài giải. Xếp ba giải cho bốn bạn.','Xanh + đỏ nhẹ hơn tím + vàng. Xanh + tím nhẹ hơn đen + trắng. Chỉ một viên khác khối lượng.','Chọn viên khác biệt trong 13 viên rồi thử ba lần cân.','Ghép năm người với năm tỉnh, mỗi người nói đúng ít nhất một ý.','Mai và Hằng ăn 10 kẹo. Mỗi người nói đúng một ý. Mai nói mình ăn dưới 7 và trên 4. Hằng nói mình ăn dưới 7 và ít hơn Mai.','Tìm dãy bốn màu phù hợp.','Tìm dãy màu có thể lặp.','Dùng X cho đúng vị trí, Y cho đúng màu sai vị trí.','Các gợi ý có đồng thời thỏa mãn được không?','Hợp giải với phủ định kết luận.','Tìm phản mô hình hoặc dẫn ra mệnh đề rỗng.','Kiểm tra cả tính nhất quán của tiền đề.','So sánh nhóm dùng thuốc và nhóm giả dược là phương pháp gì?','Đánh giá phép so sánh giữa mặc áo và tránh đá, sau đó là lời đe dọa.']
+const sentences=['Bình làm báo','Mai không làm báo','Bà ngoại Mai làm nghề dạy học','Có người rất thích sầu riêng','Có người không muốn kể về chính mình','Có loài gặm nhấm hữu ích','Có người được tất cả mọi người yêu mến','Mai và Hằng cùng học báo chí','Mẹ Mai là bác sĩ và không làm ở bệnh viện','Nếu anh bắn quá khứ bằng súng lục, tương lai sẽ bắn anh bằng đại bác','Cần đề phòng ngựa phía trước, chó phía sau và người mọi phía']
+const topics='Nhận thức trừu tượng|Đối tượng nghiên cứu|Hình thức và quy luật|Ứng dụng|Quy luật cơ bản|Cấu trúc khái niệm|Quan hệ khái niệm|Các loại khái niệm|Định nghĩa|Phân chia|Phân loại|Phán đoán và câu|Phán đoán đơn|Chu diên|Hình vuông logic|Chân trị|Bảng chân lý|Hằng đúng, hằng sai|Đảo ngược|Đổi chất|Đối lập vị từ|Quan hệ chân trị|Tam đoạn luận|Tỉnh lược|Tam đoạn phức|Điều kiện|Tuyển lựa|Quy nạp|Vai trò quy nạp|Độ tin cậy|Phương pháp Mill|Tương tự|Vai trò tương tự|Đánh giá tương tự|Mô hình hóa|Chứng minh|Bác bỏ|Ngụy biện'.split('|')
+const titles=chapters.map(c=>c.split('\n')[0].split(' · ')[1])
+let theory=false,num=1
+const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d')
+function list(){
+  $('list').replaceChildren()
+  const query=plain($('search').value.trim())
+  ;(theory?topics:titles).forEach((title,i)=>{
+    const n=i+1
+    if(query&&!(/^(\d+)$/.test(query)?n===+query:plain(title+' '+(theory?book.review[i]:chapters[i])).includes(query)))return
+    button('list',String(n).padStart(2,'0')+'  '+title,()=>{
+      num=n;list();detail();if(innerWidth<=760)$('detail').scrollIntoView()
+    },num===n?'active':'')
+  })
+  if(!$('list').children.length)$('list').textContent='Không tìm thấy bài phù hợp.'
+}
+function choose(flag){
+  theory=flag;num=1;$('search').value=''
+  $('review').classList.toggle('active',flag);$('practice').classList.toggle('active',!flag)
+  list();detail()
+}
+$('practice').onclick=()=>choose(false);$('review').onclick=()=>choose(true);$('search').oninput=list
+function detail(index=0){
+  const n=num,d=$('detail'),ex=theory?null:book.exercise(n),a=ex?.parts[index].answer
+  const section=chapters[n-1].split(/\n\n\*\*[a-k]\)\*\* /)
+  const solution=theory?book.review[n-1]:section.length>1?section[index+1]:section[0].split('\n\n').slice(2).join('\n\n')
+  d.innerHTML='<small>'+(theory?'CÂU ÔN TẬP ': 'BÀI THỰC HÀNH ')+n+(ex?' · '+ex.method.toUpperCase():'')+'</small><h3>'+(theory?topics:titles)[n-1]+'</h3><div class="actions" id="parts"></div><p id="prompt"></p><div id="extra"></div><textarea id="notes" rows="2" aria-label="Ghi chú" placeholder="Thử viết câu trả lời trước khi xem lời giải…"></textarea><div id="buttons" class="actions"></div><div id="solution" hidden></div>'
+  const notes=$('notes'),key='synlog-'+theory+'-'+n+'-'+index
+  try{notes.value=sessionStorage.getItem(key)||''}catch{}
+  notes.oninput=()=>{try{sessionStorage.setItem(key,notes.value)}catch{}}
+  if(ex?.parts.length>1)ex.parts.forEach(({part},i)=>button('parts',part,()=>detail(i),index===i?'active':''))
+  $('prompt').textContent=theory?'Hãy giải thích khái niệm và cho một ví dụ.':prompts[n-1]
+  if(ex){
+    const hint=n<=2?sentences[index]:a.formula||a.standard||(a.premises?a.premises.join(', ')+' ⊢ '+a.goal:a.given?a.given+' + ? ⊢ '+a.goal:'')
+    if(hint)$('extra').innerHTML='<pre>'+esc(hint)+'</pre>'
+    if(n===8)$('extra').textContent=['Từ A về quyền mưu cầu hạnh phúc suy ra gì?','Từ O về sinh viên không học logic suy ra gì?','Có thể suy về một cá nhân cụ thể từ cạnh bên không?'][index]
+    if(n===18)$('extra').textContent='Anh nói Anh ở Bắc Ninh và Doan ở Nghệ An. Bình nói Bình ở Bắc Ninh và Cúc ở Tiền Giang. Cúc nói Cúc ở Bắc Ninh và Doan ở Hà Tây. Doan nói Doan ở Nghệ An và An ở Cần Thơ.'
+    if(n===17){
+      $('extra').innerHTML='<select id="ball" aria-label="Viên bi">'+Array.from({length:13},(_,i)=>'<option value="'+(i+1)+'">Viên '+(i+1)+'</option>').join('')+'</select> <select id="weight" aria-label="Khối lượng"><option value="1">Nặng hơn</option><option value="-1">Nhẹ hơn</option></select><p id="scale"></p>'
+      function weigh(){
+        const outcome=a.rounds.map(({left,right})=>(Number(left.includes(+$('ball').value))-Number(right.includes(+$('ball').value)))*+$('weight').value)
+        $('scale').textContent=outcome.map((v,i)=>'Lần '+(i+1)+' '+['phải nặng','cân bằng','trái nặng'][v+1]).join(' · ')+' → viên '+a.decode[outcome.join(',')]
+      }
+      $('weight').onchange=$('ball').onchange=weigh;weigh()
+    }
+    if(a.clues){
+      $('extra').innerHTML='<p>x xanh · d đỏ · t tím · v vàng · n nâu · c cam. X đúng màu và vị trí, Y đúng màu sai vị trí.</p><textarea rows="5" id="colors" aria-label="Gợi ý màu">'+a.clues.map(c=>c.join(':')).join('\n')+'</textarea><p id="match"></p>'
+      button('buttons','Thử gợi ý',()=>{try{
+        const r=req('./puzzles').master($('colors').value.trim().split(/\s+/).map(x=>x.split(':')))
+        $('match').textContent='Ứng viên còn lại '+r.remaining.join(' → ')+'. '+r.solutions.slice(0,10).map(x=>x.join(' – ')).join(' / ')
+      }catch{$('match').textContent='Dùng dạng xdtv:XY'}})
+    }
+  }
+  const reveal=button('buttons',theory||typeof a==='string'?'Xem lời giải':'Chạy bài gốc',()=>{
+    const s=$('solution');s.hidden=!s.hidden;s.innerHTML=md(solution)
+    reveal.textContent=s.hidden?'Xem lời giải':'Ẩn lời giải'
+  },'primary')
+  if(a?.formula||a?.premises||a?.given)button('buttons','Sửa dữ kiện ↗',()=>{
+    if(a.formula)setup(0,a.formula)
+    else if(a.given)setup(3,a.given+' '+a.goal)
+    else if(a.modern!==undefined)setup(2,[...a.premises,a.goal].join(' '))
+    else setup(1,[a.goal,...a.premises].join('\n'))
+    location.hash='lab';$('lab').scrollIntoView()
+  })
+}
+choose(false)
+$('read').onclick=()=>{$('full').innerHTML=md(manual);$('reader').showModal()}
+$('close').onclick=()=>$('reader').close()
+function convert(src){
+  const target=src==='vi'?'cv':'vi',v=$(src).value
+  const result=src==='vi'?CVNSS.encode(v):CVNSS.decode(v)
+  $(target).value=result
+  const back=src==='vi'?CVNSS.decode(result):CVNSS.encode(result)
+  $('status').textContent=!v?'':back!==v?'Chú ý, chuyển ngược khác bản gốc. Hãy giữ văn bản nguồn.':v===result?'Văn bản giữ nguyên. Có thể có từ chưa được hỗ trợ.':'Đã chuyển đổi · '+[...v].length+' ký tự nguồn'
+}
+for(const id of ['vi','cv'])$(id).oninput=()=>convert(id)
+convert('vi')
+$('clear').onclick=()=>{$('vi').value='';convert('vi');$('vi').focus()}
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
+  const e=$(b.dataset.copy)
+  try{await navigator.clipboard.writeText(e.value);$('status').textContent='Đã sao chép.'}
+  catch{e.select();$('status').textContent='Đã chọn văn bản. Dùng lệnh Sao chép trên thiết bị.'}
+}
+document.querySelector('.credit').textContent=document.querySelector('footer .credit').textContent
+
+})()</script></body></html>
